@@ -18,9 +18,7 @@ message Order {
   float price = 6;
   int64 address_id = 7;
   int32 state = 8;
-  int32 payment_state = 9;
-  int32 shipment_state = 10;
-  map<string, google.protobuf.Any> extras = 11;
+  map<string, google.protobuf.Any> extras = 9;
 }
 
 message OrderItem {
@@ -38,11 +36,11 @@ message OrderItem {
 }
 
 message CreateOrderCommand {
-  reserved 1;
+  reserved 1, 5;
   int64 user_id = 2;
   repeated product.VariantRequest items = 3;
   int64 address_id = 4;
-  string remark = 5;
+  string remark = 6;
 }
 
 message UpdateOrderCommand {
@@ -50,16 +48,12 @@ message UpdateOrderCommand {
   int64 user_id = 2;
   repeated product.VariantRequest items = 3;
   int64 address_id = 4;
-  string remark = 5;
-}
-
-enum CancelOrderReason {
-  CANCEL_ORDER_REASON_DEFAULT = 0;
+  int32 state = 5;
+  string remark = 6;
 }
 
 message DeleteOrderCommand {
   int64 order_id = 1;
-  CancelOrderReason reason = 2;
   string remark = 3;
 }
 

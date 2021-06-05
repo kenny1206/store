@@ -162,8 +162,7 @@
           "format": "int64"
         },
         "method_id": {
-          "type": "integer",
-          "format": "int32"
+          "$ref": "#/definitions/paymentPaymentMethod"
         },
         "currency_code": {
           "type": "string"
@@ -177,6 +176,13 @@
         }
       }
     },
+    "paymentPaymentMethod": {
+      "type": "string",
+      "enum": [
+        "PAYMENT_METHOD_DEFAULT"
+      ],
+      "default": "PAYMENT_METHOD_DEFAULT"
+    },
     "paymentUpdatePaymentCommand": {
       "type": "object",
       "properties": {
@@ -189,8 +195,7 @@
           "format": "int64"
         },
         "method_id": {
-          "type": "integer",
-          "format": "int32"
+          "$ref": "#/definitions/paymentPaymentMethod"
         },
         "currency_code": {
           "type": "string"

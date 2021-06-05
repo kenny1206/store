@@ -221,8 +221,7 @@
           "format": "int64"
         },
         "method_id": {
-          "type": "integer",
-          "format": "int32"
+          "$ref": "#/definitions/shipmentShipmentMethod"
         },
         "tracking_number": {
           "type": "string"
@@ -231,6 +230,13 @@
           "type": "string"
         }
       }
+    },
+    "shipmentShipmentMethod": {
+      "type": "string",
+      "enum": [
+        "SHIPMENT_METHOD_DEFAULT"
+      ],
+      "default": "SHIPMENT_METHOD_DEFAULT"
     },
     "shipmentUpdateShipmentCommand": {
       "type": "object",
@@ -244,8 +250,7 @@
           "format": "int64"
         },
         "method_id": {
-          "type": "integer",
-          "format": "int32"
+          "$ref": "#/definitions/shipmentShipmentMethod"
         },
         "tracking_number": {
           "type": "string"

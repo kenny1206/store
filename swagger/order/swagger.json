@@ -113,16 +113,6 @@
             "format": "int64"
           },
           {
-            "name": "reason",
-            "in": "query",
-            "required": false,
-            "type": "string",
-            "enum": [
-              "CANCEL_ORDER_REASON_DEFAULT"
-            ],
-            "default": "CANCEL_ORDER_REASON_DEFAULT"
-          },
-          {
             "name": "remark",
             "in": "query",
             "required": false,
@@ -276,13 +266,6 @@
       "description": "A Unified Response With Pagination",
       "title": "PaginationResponse"
     },
-    "orderCancelOrderReason": {
-      "type": "string",
-      "enum": [
-        "CANCEL_ORDER_REASON_DEFAULT"
-      ],
-      "default": "CANCEL_ORDER_REASON_DEFAULT"
-    },
     "orderCreateOrderCommand": {
       "type": "object",
       "properties": {
@@ -325,6 +308,10 @@
         "address_id": {
           "type": "string",
           "format": "int64"
+        },
+        "state": {
+          "type": "integer",
+          "format": "int32"
         },
         "remark": {
           "type": "string"
