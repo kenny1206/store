@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package store.protobuf.shipment;
+
+option go_package = "store/protobuf/shipment";
+
+import "google/protobuf/timestamp.proto";
+
+// Shipment used to display
+message Shipment {
+  int64 id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  int64 order_id = 4;
+  int32 method_id = 5;
+  string tracking_number = 6;
+  int32 state = 7;
+  string remarks = 8;
+}
+
+message CreateShipmentCommand {
+  reserved 1, 5;
+  int64 order_id = 2;
+  int32 method_id = 3;
+  string tracking_number = 4;
+  string remarks = 6;
+}
+
+message UpdateShipmentCommand {
+  int64 id = 1;
+  int64 order_id = 2;
+  int32 method_id = 3;
+  string tracking_number = 4;
+  int32 state = 5;
+  string remarks = 6;
+}
+
+message CancelShipmentCommand {
+  int64 id = 1;
+  string remarks = 2;
+}
+
+message ShipmentQuery {
+  reserved 3;
+  int64 id = 1;
+  int64 order_id = 2;
+  string tracking_number = 4;
+}

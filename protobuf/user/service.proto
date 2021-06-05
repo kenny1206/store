@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package store.protobuf.user;
+
+option go_package = "store/protobuf/user";
+
+import "base/base.proto";
+import "protoc-gen-swagger/options/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "user/user.proto";
+
+option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
+    info: {
+        title: "User"
+        version: "v1"
+        contact: {
+          name: "King"
+        }
+    }
+    base_path: "/user"
+};
+
+service UserService {
+  rpc Ping (google.protobuf.Empty) returns (base.Response) {
+    option (google.api.http) = {
+        get: "/v1/ping"
+    };
+  }
+
+  // CreateUser create an user
+  // response.Data: `User` , only id will be returned
+  rpc CreateUser (CreateUserCommand) returns (base.Response) {
+    option (google.api.http) = {
+        post: "/user"
+        body: "*"
+    };
+  }
+
+  // UpdateUser update an user
+  // response.Data: `User`
+  rpc UpdateUser (UpdateUserCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/user"
+        body: "*"
+    };
+  }
+
+  // DeleteUser delete an user
+  rpc DeleteUser (DeleteUserCommand) returns (base.Response) {
+    option (google.api.http) = {
+        delete: "/user"
+    };
+  }
+
+  // FindUser find users by the conditions
+  // response.Data: `[]User`
+  rpc FindUser (UserQuery) returns (base.PaginationResponse) {
+    option (google.api.http) = {
+        get: "/user"
+    };
+  }
+}

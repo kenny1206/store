@@ -5,6 +5,7 @@ package store.protobuf.order;
 option go_package = "store/protobuf/order";
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/any.proto";
 import "product/variant.proto";
 
 // Order used to display
@@ -19,6 +20,7 @@ message Order {
   int32 state = 8;
   int32 payment_state = 9;
   int32 shipment_state = 10;
+  map<string, google.protobuf.Any> extras = 11;
 }
 
 message OrderItem {
@@ -49,6 +51,16 @@ message UpdateOrderCommand {
   repeated product.VariantRequest items = 3;
   int64 address_id = 4;
   string remark = 5;
+}
+
+enum CancelOrderReason {
+  CANCEL_ORDER_REASON_DEFAULT = 0;
+}
+
+message CancelOrderCommand {
+  int64 order_id = 1;
+  CancelOrderReason reason = 2;
+  string remark = 3;
 }
 
 message OrderQuery {

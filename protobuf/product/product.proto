@@ -4,31 +4,8 @@ package store.protobuf.product;
 
 option go_package = "store/protobuf/product";
 
-import "base/base.proto";
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/any.proto";
-import "protoc-gen-swagger/options/annotations.proto";
-import "google/api/annotations.proto";
-import "google/protobuf/empty.proto";
-
-option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
-    info: {
-        title: "Packages"
-        version: "v1"
-        contact: {
-          name: "King"
-        }
-    }
-    base_path: "/rest/packages"
-};
-
-service Products {
-  rpc Ping (google.protobuf.Empty) returns (base.Response) {
-    option (google.api.http) = {
-        get: "/v1/ping"
-    };
-  }
-}
 
 message Product {
   int64 id = 1;

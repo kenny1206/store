@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package store.protobuf.product;
+
+option go_package = "store/protobuf/product";
+
+import "base/base.proto";
+import "protoc-gen-swagger/options/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
+    info: {
+        title: "Product"
+        version: "v1"
+        contact: {
+          name: "King"
+        }
+    }
+    base_path: "/product"
+};
+
+service ProductService {
+  rpc Ping (google.protobuf.Empty) returns (base.Response) {
+    option (google.api.http) = {
+        get: "/v1/ping"
+    };
+  }
+}

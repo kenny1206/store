@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package store.protobuf.payment;
+
+option go_package = "store/protobuf/payment";
+
+import "base/base.proto";
+import "protoc-gen-swagger/options/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "payment/payment.proto";
+
+option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
+    info: {
+        title: "Payment"
+        version: "v1"
+        contact: {
+          name: "King"
+        }
+    }
+    base_path: "/payment"
+};
+
+service Products {
+  rpc Ping (google.protobuf.Empty) returns (base.Response) {
+    option (google.api.http) = {
+        get: "/v1/ping"
+    };
+  }
+
+  // CreatePayment create an payment
+  // response.Data: `Payment` , only id will be returned
+  rpc CreatePayment (CreatePaymentCommand) returns (base.Response) {
+    option (google.api.http) = {
+        post: "/payment"
+        body: "*"
+    };
+  }
+
+  // UpdatePayment update an payment
+  // response.Data: `Payment`
+  rpc UpdatePayment (UpdatePaymentCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/payment"
+        body: "*"
+    };
+  }
+
+  // CancelPayment cancel an payment
+  // change the payment status to cancel if cancellable
+  rpc CancelPayment (CancelPaymentCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/payment"
+    };
+  }
+
+  // FindPayment find payments by the conditions
+  // response.Data: `[]Payment`
+  rpc FindPayment (PaymentQuery) returns (base.PaginationResponse) {
+    option (google.api.http) = {
+        get: "/payment"
+    };
+  }
+}

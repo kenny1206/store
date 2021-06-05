@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package store.protobuf.order;
+
+option go_package = "store/protobuf/order";
+
+import "base/base.proto";
+import "protoc-gen-swagger/options/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "order/order.proto";
+
+option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
+    info: {
+        title: "Order"
+        version: "v1"
+        contact: {
+          name: "King"
+        }
+    }
+    base_path: "/order"
+};
+
+service Products {
+  rpc Ping (google.protobuf.Empty) returns (base.Response) {
+    option (google.api.http) = {
+        get: "/v1/ping"
+    };
+  }
+
+  // CreateOrder create an order
+  // response.Data: `Order` , only order id will be returned
+  rpc CreateOrder (CreateOrderCommand) returns (base.Response) {
+    option (google.api.http) = {
+        post: "/order"
+        body: "*"
+    };
+  }
+
+  // UpdateOrder update an order
+  // response.Data: `Order`
+  rpc UpdateOrder (UpdateOrderCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/order"
+        body: "*"
+    };
+  }
+
+  // CancelOrder cancel an order
+  // change the order status to cancel if cancellable
+  rpc CancelOrder (CancelOrderCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/order"
+    };
+  }
+
+  // FindOrder find orders by the conditions
+  // response.Data: `[]Order`
+  rpc FindOrder (OrderQuery) returns (base.PaginationResponse) {
+    option (google.api.http) = {
+        get: "/order"
+    };
+  }
+
+  // FindOrderItem find order items by order_id
+  // response.Data: `[]OrderItems`
+  rpc FindOrderItem (OrderItemQuery) returns (base.PaginationResponse) {
+    option (google.api.http) = {
+        get: "/order-item"
+    };
+  }
+}

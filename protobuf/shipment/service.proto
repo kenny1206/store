@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package store.protobuf.shipment;
+
+option go_package = "store/protobuf/shipment";
+
+import "base/base.proto";
+import "protoc-gen-swagger/options/annotations.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "shipment/shipment.proto";
+
+option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
+    info: {
+        title: "Shipment"
+        version: "v1"
+        contact: {
+          name: "King"
+        }
+    }
+    base_path: "/shipment"
+};
+
+service ShipmentService {
+  rpc Ping (google.protobuf.Empty) returns (base.Response) {
+    option (google.api.http) = {
+        get: "/v1/ping"
+    };
+  }
+
+  // CreateShipment create an shipment
+  // response.Data: `Shipment` , only id will be returned
+  rpc CreateShipment (CreateShipmentCommand) returns (base.Response) {
+    option (google.api.http) = {
+        post: "/shipment"
+        body: "*"
+    };
+  }
+
+  // UpdateShipment update an shipment
+  // response.Data: `Shipment`
+  rpc UpdateShipment (UpdateShipmentCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/shipment"
+        body: "*"
+    };
+  }
+
+  // CancelShipment cancel an shipment
+  // change the shipment status to cancel if cancellable
+  rpc CancelShipment (CancelShipmentCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/shipment"
+    };
+  }
+
+  // FindShipment find shipments by the conditions
+  // response.Data: `[]Shipment`
+  rpc FindShipment (ShipmentQuery) returns (base.PaginationResponse) {
+    option (google.api.http) = {
+        get: "/shipment"
+    };
+  }
+}
