@@ -20,4 +20,3 @@ func WithRepository(r repository.Repository) OptionFunc {
 		return nil
 	}
 }
-

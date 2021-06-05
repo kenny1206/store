@@ -1,3 +1,3 @@
-# Config
+# config
 
-平台配置
+配置

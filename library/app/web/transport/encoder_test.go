@@ -6,11 +6,11 @@ import (
 	"google.golang.org/protobuf/types/known/anypb"
 	"net/http"
 	"reflect"
-	"testing"
-	"store/protobuf/base"
 	"store/library/app/application/cqe"
 	"store/library/app/application/dto"
 	"store/library/app/domain/primitive"
+	"store/protobuf/base"
+	"testing"
 )
 
 func TestEncodePaginationResponse(t *testing.T) {
@@ -170,7 +170,7 @@ func TestEncodeUnaryGRPCResponse(t *testing.T) {
 		PageSize: 10,
 	}
 
-	a, _ := anypb.New(r)//ptypes.MarshalAny(r)
+	a, _ := anypb.New(r) //ptypes.MarshalAny(r)
 
 	tests := []struct {
 		name    string

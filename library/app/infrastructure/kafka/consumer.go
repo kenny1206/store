@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"github.com/segmentio/kafka-go"
 	"go.uber.org/zap"
-	"time"
 	"store/library/log"
+	"time"
 )
 
 type MessageReader interface {
@@ -24,13 +24,13 @@ type consumer struct {
 //
 // c.RC must not nil
 func NewConsumer(c Config) (*consumer, error) {
-	consumer := &consumer{
+	con := &consumer{
 		client: defaultClient,
 		r:      kafka.NewReader(*c.RC),
 		log:    c.Log,
 	}
 
-	return consumer, nil
+	return con, nil
 }
 
 // Pop implements queue.Queue as a consumer

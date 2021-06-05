@@ -2,7 +2,6 @@ package config
 
 import (
 	"github.com/spf13/viper"
-	"store/library/database/sql"
 )
 
 // Config top-level configuration
@@ -12,7 +11,6 @@ type Config struct {
 	App      App                `mapstructure:"app"`
 	Yaeger   Yaeger             `mapstructure:"yaeger"`
 	Servers  map[string]*Server `mapstructure:"servers"`
-	DB       sql.Config
 }
 
 type App struct {

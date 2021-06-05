@@ -8,8 +8,8 @@ import (
 	"github.com/opentracing/opentracing-go/ext"
 	"go.uber.org/zap"
 	"google.golang.org/grpc/metadata"
-	"time"
 	"store/library/log"
+	"time"
 )
 
 // LoggingMiddleware returns an endpoint middleware that logs the

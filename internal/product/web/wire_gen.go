@@ -11,8 +11,8 @@ import (
 	"store/internal/product/infrastructure/repository"
 	"store/internal/product/web/endpoint"
 	"store/internal/product/web/transport"
+	"store/library/app/infrastructure/sql"
 	"store/library/config"
-	"store/library/database/sql"
 	"store/library/log"
 )
 

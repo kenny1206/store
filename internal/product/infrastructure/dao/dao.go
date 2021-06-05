@@ -1,7 +1,7 @@
 package dao
 
 import (
-	"store/library/database/sql"
+	"store/library/app/infrastructure/sql"
 )
 
 type Dao struct {

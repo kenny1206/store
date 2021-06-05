@@ -6,10 +6,10 @@ import (
 	"github.com/golang/mock/gomock"
 	"github.com/segmentio/kafka-go"
 	"reflect"
+	"store/library/app/infrastructure/kafka/mock_kafka"
+	"store/library/log"
 	"testing"
 	"time"
-	"store/library/log"
-	"store/library/queue/adapter/kafka/mock_kafka"
 )
 
 func MessageReaderFromTest(t *testing.T) MessageReader {

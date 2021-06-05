@@ -5,8 +5,8 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 	"gorm.io/gorm/schema"
+	"store/library/app/infrastructure/sql/dialector"
 	"time"
-	"store/library/database/sql/dialector"
 )
 
 // DB is alias of gorm.DB .

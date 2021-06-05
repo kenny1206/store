@@ -11,8 +11,7 @@ type ProxyService struct {
 }
 
 func NewProxy(s Service) *ProxyService {
-	proxy := &ProxyService{s,
-	}
+	proxy := &ProxyService{s}
 	tm.Implement(proxy)
 	return proxy
 }

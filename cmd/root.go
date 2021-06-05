@@ -9,8 +9,10 @@ import (
 	"math/rand"
 	"os"
 	"runtime"
-	"store/library/config"
+	"store/config"
 	"store/library/log"
+
+	config2 "store/library/config"
 	"time"
 
 	"github.com/fatih/color"
@@ -75,7 +77,7 @@ func init() {
 
 func initConfig() {
 	var err error
-	err = config.Parse(configFile, &Cfg)
+	err = config2.Parse(configFile, &Cfg)
 	if err != nil {
 		Logger.With(zap.Error(err)).Panic("failed to read config")
 	}

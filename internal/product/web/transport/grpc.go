@@ -24,8 +24,6 @@ func NewGRPCServer(endpoints *endpoint.Endpoints, l *log.Logger) product.Product
 	}
 
 	_ = options
-	s := &gRPCServer{
-
-	}
+	s := &gRPCServer{}
 	return s
 }

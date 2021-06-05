@@ -1,8 +1,8 @@
 package config
 
 import (
+	"store/library/app/infrastructure/sql"
 	"store/library/config"
-	"store/library/database/sql"
 )
 
 // Config top-level configuration

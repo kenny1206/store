@@ -2,8 +2,8 @@ package kafka
 
 import (
 	"github.com/segmentio/kafka-go"
-	"time"
 	"store/library/log"
+	"time"
 )
 
 type Config struct {

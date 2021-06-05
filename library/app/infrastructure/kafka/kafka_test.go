@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"github.com/segmentio/kafka-go"
 	"os"
+	"store/library/log"
 	"testing"
 	"time"
-	"store/library/log"
 )
 
 var (

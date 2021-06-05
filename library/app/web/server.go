@@ -13,10 +13,10 @@ import (
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
 
-	"store/library/app/signal"
 	"store/library/config"
 	"store/library/group"
 	"store/library/log"
+	"store/library/signal"
 )
 
 func protoErrorHandler(l *log.Logger) runtime.ProtoErrorHandlerFunc {
