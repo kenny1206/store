@@ -33,6 +33,8 @@ type ProductServiceClient interface {
 	// FindProduct find products by the conditions
 	// response.Data: `[]Product`
 	FindProduct(ctx context.Context, in *ProductQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
+	// AllocateInventory deduct the stock of variants
+	AllocateInventory(ctx context.Context, in *VariantsRequest, opts ...grpc.CallOption) (*base.Response, error)
 }
 
 type productServiceClient struct {
@@ -88,6 +90,15 @@ func (c *productServiceClient) FindProduct(ctx context.Context, in *ProductQuery
 	return out, nil
 }
 
+func (c *productServiceClient) AllocateInventory(ctx context.Context, in *VariantsRequest, opts ...grpc.CallOption) (*base.Response, error) {
+	out := new(base.Response)
+	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/AllocateInventory", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ProductServiceServer is the server API for ProductService service.
 // All implementations should embed UnimplementedProductServiceServer
 // for forward compatibility
@@ -105,6 +116,8 @@ type ProductServiceServer interface {
 	// FindProduct find products by the conditions
 	// response.Data: `[]Product`
 	FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error)
+	// AllocateInventory deduct the stock of variants
+	AllocateInventory(context.Context, *VariantsRequest) (*base.Response, error)
 }
 
 // UnimplementedProductServiceServer should be embedded to have forward compatible implementations.
@@ -125,6 +138,9 @@ func (UnimplementedProductServiceServer) DeleteProduct(context.Context, *DeleteP
 }
 func (UnimplementedProductServiceServer) FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindProduct not implemented")
+}
+func (UnimplementedProductServiceServer) AllocateInventory(context.Context, *VariantsRequest) (*base.Response, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AllocateInventory not implemented")
 }
 
 // UnsafeProductServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -228,6 +244,24 @@ func _ProductService_FindProduct_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProductService_AllocateInventory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VariantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProductServiceServer).AllocateInventory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/store.protobuf.product.ProductService/AllocateInventory",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProductServiceServer).AllocateInventory(ctx, req.(*VariantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // ProductService_ServiceDesc is the grpc.ServiceDesc for ProductService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -254,6 +288,10 @@ var ProductService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FindProduct",
 			Handler:    _ProductService_FindProduct_Handler,
+		},
+		{
+			MethodName: "AllocateInventory",
+			Handler:    _ProductService_AllocateInventory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

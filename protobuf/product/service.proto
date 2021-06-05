@@ -9,6 +9,7 @@ import "protoc-gen-swagger/options/annotations.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 import "product/product.proto";
+import "product/variant.proto";
 
 option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
     info: {
@@ -59,6 +60,14 @@ service ProductService {
   rpc FindProduct (ProductQuery) returns (base.PaginationResponse) {
     option (google.api.http) = {
         get: "/product"
+    };
+  }
+
+  // AllocateInventory deduct the stock of variants
+  rpc AllocateInventory (VariantsRequest) returns (base.Response) {
+    option (google.api.http) = {
+        post: "/allocate-inventory"
+        body: "*"
     };
   }
 }

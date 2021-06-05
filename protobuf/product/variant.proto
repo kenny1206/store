@@ -22,6 +22,10 @@ message VariantRequest {
   int64 quantity = 2;
 }
 
+message VariantsRequest {
+  repeated VariantRequest variants = 1;
+}
+
 message VariantQuery {
   int64 product_id = 1;
 }

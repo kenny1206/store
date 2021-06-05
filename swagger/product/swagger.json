@@ -15,6 +15,39 @@
     "application/json"
   ],
   "paths": {
+    "/allocate-inventory": {
+      "post": {
+        "summary": "AllocateInventory deduct the stock of variants",
+        "operationId": "ProductService_AllocateInventory",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protobufbaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/productVariantsRequest"
+            }
+          }
+        ],
+        "tags": [
+          "ProductService"
+        ]
+      }
+    },
     "/product": {
       "get": {
         "summary": "FindProduct find products by the conditions\nresponse.Data: `[]Product`",
@@ -311,6 +344,30 @@
         "stock": {
           "type": "integer",
           "format": "int32"
+        }
+      }
+    },
+    "productVariantRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "quantity": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
+    "productVariantsRequest": {
+      "type": "object",
+      "properties": {
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/productVariantRequest"
+          }
         }
       }
     },
