@@ -21,7 +21,7 @@ option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
     base_path: "/order"
 };
 
-service Products {
+service OrderService {
   rpc Ping (google.protobuf.Empty) returns (base.Response) {
     option (google.api.http) = {
         get: "/v1/ping"
@@ -32,7 +32,7 @@ service Products {
   // response.Data: `Order` , only order id will be returned
   rpc CreateOrder (CreateOrderCommand) returns (base.Response) {
     option (google.api.http) = {
-        post: "/order"
+        post: "/v1/order"
         body: "*"
     };
   }
@@ -41,7 +41,7 @@ service Products {
   // response.Data: `Order`
   rpc UpdateOrder (UpdateOrderCommand) returns (base.Response) {
     option (google.api.http) = {
-        put: "/order"
+        put: "/v1/order"
         body: "*"
     };
   }
@@ -49,7 +49,7 @@ service Products {
   // DeleteOrder delete an order
   rpc DeleteOrder (DeleteOrderCommand) returns (base.Response) {
     option (google.api.http) = {
-        delete: "/order"
+        delete: "/v1/order"
     };
   }
 
@@ -57,7 +57,7 @@ service Products {
   // response.Data: `[]Order`
   rpc FindOrder (OrderQuery) returns (base.PaginationResponse) {
     option (google.api.http) = {
-        get: "/order"
+        get: "/v1/order"
     };
   }
 
@@ -65,7 +65,7 @@ service Products {
   // response.Data: `[]OrderItems`
   rpc FindOrderItem (OrderItemQuery) returns (base.PaginationResponse) {
     option (google.api.http) = {
-        get: "/order-item"
+        get: "/v1/order-item"
     };
   }
 }

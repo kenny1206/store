@@ -21,7 +21,7 @@ option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
     base_path: "/payment"
 };
 
-service Products {
+service PaymentService {
   rpc Ping (google.protobuf.Empty) returns (base.Response) {
     option (google.api.http) = {
         get: "/v1/ping"

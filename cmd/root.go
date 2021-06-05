@@ -21,14 +21,12 @@ import (
 	"go.uber.org/zap"
 )
 
-var buildTime, gitHash string
-
 var (
 	verbose, isShowVersion bool
 	configFile             string
 
 	Logger *log.Logger
-	Cfg    config.Config
+	Cfg    = &config.Config{}
 
 	closer func() error
 )
@@ -40,8 +38,6 @@ var RootCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		if isShowVersion {
 			color.HiYellow("Golang Env: %s %s/%s", runtime.Version(), runtime.GOOS, runtime.GOARCH)
-			color.Cyan("UTC build time:%s", buildTime)
-			color.Yellow("Build from repo version: %s", gitHash)
 		}
 
 	},
@@ -49,11 +45,7 @@ var RootCmd = &cobra.Command{
 
 // Execute adds all child commands to the root command and sets flags appropriately.
 // This is called by main.main(). It only needs to happen once to the RootCmd.
-func Execute(bTime, gHash string) {
-
-	buildTime = bTime
-	gitHash = gHash
-
+func Execute() {
 	rand.Seed(time.Now().UnixNano())
 
 	defer func() {
@@ -77,7 +69,7 @@ func init() {
 
 func initConfig() {
 	var err error
-	err = config2.Parse(configFile, &Cfg)
+	err = config2.Parse(configFile, Cfg)
 	if err != nil {
 		Logger.With(zap.Error(err)).Panic("failed to read config")
 	}

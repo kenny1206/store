@@ -1,6 +1,6 @@
-## Go 项目基础框架
+# Store
 
-    请参考 demo 的实现
+includes services related to store
 
 ### Run All Services
 ```

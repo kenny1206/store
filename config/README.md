@@ -1,3 +1,3 @@
-# config
+## Config
 
 配置

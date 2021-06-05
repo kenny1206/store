@@ -15,10 +15,10 @@
     "application/json"
   ],
   "paths": {
-    "/order": {
+    "/v1/order": {
       "get": {
         "summary": "FindOrder find orders by the conditions\nresponse.Data: `[]Order`",
-        "operationId": "Products_FindOrder",
+        "operationId": "OrderService_FindOrder",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -84,12 +84,12 @@
           }
         ],
         "tags": [
-          "Products"
+          "OrderService"
         ]
       },
       "delete": {
         "summary": "DeleteOrder delete an order",
-        "operationId": "Products_DeleteOrder",
+        "operationId": "OrderService_DeleteOrder",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -120,12 +120,12 @@
           }
         ],
         "tags": [
-          "Products"
+          "OrderService"
         ]
       },
       "post": {
         "summary": "CreateOrder create an order\nresponse.Data: `Order` , only order id will be returned",
-        "operationId": "Products_CreateOrder",
+        "operationId": "OrderService_CreateOrder",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -151,12 +151,12 @@
           }
         ],
         "tags": [
-          "Products"
+          "OrderService"
         ]
       },
       "put": {
         "summary": "UpdateOrder update an order\nresponse.Data: `Order`",
-        "operationId": "Products_UpdateOrder",
+        "operationId": "OrderService_UpdateOrder",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -182,14 +182,14 @@
           }
         ],
         "tags": [
-          "Products"
+          "OrderService"
         ]
       }
     },
-    "/order-item": {
+    "/v1/order-item": {
       "get": {
         "summary": "FindOrderItem find order items by order_id\nresponse.Data: `[]OrderItems`",
-        "operationId": "Products_FindOrderItem",
+        "operationId": "OrderService_FindOrderItem",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -214,13 +214,13 @@
           }
         ],
         "tags": [
-          "Products"
+          "OrderService"
         ]
       }
     },
     "/v1/ping": {
       "get": {
-        "operationId": "Products_Ping",
+        "operationId": "OrderService_Ping",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -236,7 +236,7 @@
           }
         },
         "tags": [
-          "Products"
+          "OrderService"
         ]
       }
     }

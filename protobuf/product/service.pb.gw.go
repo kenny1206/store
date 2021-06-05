@@ -537,15 +537,15 @@ func RegisterProductServiceHandlerClient(ctx context.Context, mux *runtime.Serve
 var (
 	pattern_ProductService_Ping_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "ping"}, "", runtime.AssumeColonVerbOpt(true)))
 
-	pattern_ProductService_CreateProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"product"}, "", runtime.AssumeColonVerbOpt(true)))
+	pattern_ProductService_CreateProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "product"}, "", runtime.AssumeColonVerbOpt(true)))
 
-	pattern_ProductService_UpdateProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"product"}, "", runtime.AssumeColonVerbOpt(true)))
+	pattern_ProductService_UpdateProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "product"}, "", runtime.AssumeColonVerbOpt(true)))
 
-	pattern_ProductService_DeleteProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"product"}, "", runtime.AssumeColonVerbOpt(true)))
+	pattern_ProductService_DeleteProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "product"}, "", runtime.AssumeColonVerbOpt(true)))
 
-	pattern_ProductService_FindProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"product"}, "", runtime.AssumeColonVerbOpt(true)))
+	pattern_ProductService_FindProduct_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "product"}, "", runtime.AssumeColonVerbOpt(true)))
 
-	pattern_ProductService_AllocateInventory_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"allocate-inventory"}, "", runtime.AssumeColonVerbOpt(true)))
+	pattern_ProductService_AllocateInventory_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0, 2, 1}, []string{"v1", "allocate-inventory"}, "", runtime.AssumeColonVerbOpt(true)))
 )
 
 var (

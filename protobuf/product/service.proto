@@ -33,7 +33,7 @@ service ProductService {
   // response.Data: `Product` , only id will be returned
   rpc CreateProduct (CreateProductCommand) returns (base.Response) {
     option (google.api.http) = {
-        post: "/product"
+        post: "/v1/product"
         body: "*"
     };
   }
@@ -42,7 +42,7 @@ service ProductService {
   // response.Data: `Product`
   rpc UpdateProduct (UpdateProductCommand) returns (base.Response) {
     option (google.api.http) = {
-        put: "/product"
+        put: "/v1/product"
         body: "*"
     };
   }
@@ -51,7 +51,7 @@ service ProductService {
   // change the product status to delete if deletable
   rpc DeleteProduct (DeleteProductCommand) returns (base.Response) {
     option (google.api.http) = {
-        delete: "/product"
+        delete: "/v1/product"
     };
   }
 
@@ -59,14 +59,14 @@ service ProductService {
   // response.Data: `[]Product`
   rpc FindProduct (ProductQuery) returns (base.PaginationResponse) {
     option (google.api.http) = {
-        get: "/product"
+        get: "/v1/product"
     };
   }
 
   // AllocateInventory deduct the stock of variants
   rpc AllocateInventory (VariantsRequest) returns (base.Response) {
     option (google.api.http) = {
-        post: "/allocate-inventory"
+        post: "/v1/allocate-inventory"
         body: "*"
     };
   }

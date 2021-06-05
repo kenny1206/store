@@ -16,10 +16,10 @@ import (
 // Requires gRPC-Go v1.32.0 or later.
 const _ = grpc.SupportPackageIsVersion7
 
-// ProductsClient is the client API for Products service.
+// OrderServiceClient is the client API for OrderService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type ProductsClient interface {
+type OrderServiceClient interface {
 	Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error)
 	// CreateOrder create an order
 	// response.Data: `Order` , only order id will be returned
@@ -37,72 +37,72 @@ type ProductsClient interface {
 	FindOrderItem(ctx context.Context, in *OrderItemQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
 }
 
-type productsClient struct {
+type orderServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewProductsClient(cc grpc.ClientConnInterface) ProductsClient {
-	return &productsClient{cc}
+func NewOrderServiceClient(cc grpc.ClientConnInterface) OrderServiceClient {
+	return &orderServiceClient{cc}
 }
 
-func (c *productsClient) Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *orderServiceClient) Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/Ping", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/Ping", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) CreateOrder(ctx context.Context, in *CreateOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *orderServiceClient) CreateOrder(ctx context.Context, in *CreateOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/CreateOrder", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/CreateOrder", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) UpdateOrder(ctx context.Context, in *UpdateOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *orderServiceClient) UpdateOrder(ctx context.Context, in *UpdateOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/UpdateOrder", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/UpdateOrder", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) DeleteOrder(ctx context.Context, in *DeleteOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *orderServiceClient) DeleteOrder(ctx context.Context, in *DeleteOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/DeleteOrder", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/DeleteOrder", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) FindOrder(ctx context.Context, in *OrderQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
+func (c *orderServiceClient) FindOrder(ctx context.Context, in *OrderQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
 	out := new(base.PaginationResponse)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/FindOrder", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/FindOrder", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) FindOrderItem(ctx context.Context, in *OrderItemQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
+func (c *orderServiceClient) FindOrderItem(ctx context.Context, in *OrderItemQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
 	out := new(base.PaginationResponse)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/FindOrderItem", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/FindOrderItem", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// ProductsServer is the server API for Products service.
-// All implementations should embed UnimplementedProductsServer
+// OrderServiceServer is the server API for OrderService service.
+// All implementations should embed UnimplementedOrderServiceServer
 // for forward compatibility
-type ProductsServer interface {
+type OrderServiceServer interface {
 	Ping(context.Context, *emptypb.Empty) (*base.Response, error)
 	// CreateOrder create an order
 	// response.Data: `Order` , only order id will be returned
@@ -120,178 +120,178 @@ type ProductsServer interface {
 	FindOrderItem(context.Context, *OrderItemQuery) (*base.PaginationResponse, error)
 }
 
-// UnimplementedProductsServer should be embedded to have forward compatible implementations.
-type UnimplementedProductsServer struct {
+// UnimplementedOrderServiceServer should be embedded to have forward compatible implementations.
+type UnimplementedOrderServiceServer struct {
 }
 
-func (UnimplementedProductsServer) Ping(context.Context, *emptypb.Empty) (*base.Response, error) {
+func (UnimplementedOrderServiceServer) Ping(context.Context, *emptypb.Empty) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
 }
-func (UnimplementedProductsServer) CreateOrder(context.Context, *CreateOrderCommand) (*base.Response, error) {
+func (UnimplementedOrderServiceServer) CreateOrder(context.Context, *CreateOrderCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateOrder not implemented")
 }
-func (UnimplementedProductsServer) UpdateOrder(context.Context, *UpdateOrderCommand) (*base.Response, error) {
+func (UnimplementedOrderServiceServer) UpdateOrder(context.Context, *UpdateOrderCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateOrder not implemented")
 }
-func (UnimplementedProductsServer) DeleteOrder(context.Context, *DeleteOrderCommand) (*base.Response, error) {
+func (UnimplementedOrderServiceServer) DeleteOrder(context.Context, *DeleteOrderCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteOrder not implemented")
 }
-func (UnimplementedProductsServer) FindOrder(context.Context, *OrderQuery) (*base.PaginationResponse, error) {
+func (UnimplementedOrderServiceServer) FindOrder(context.Context, *OrderQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindOrder not implemented")
 }
-func (UnimplementedProductsServer) FindOrderItem(context.Context, *OrderItemQuery) (*base.PaginationResponse, error) {
+func (UnimplementedOrderServiceServer) FindOrderItem(context.Context, *OrderItemQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindOrderItem not implemented")
 }
 
-// UnsafeProductsServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ProductsServer will
+// UnsafeOrderServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to OrderServiceServer will
 // result in compilation errors.
-type UnsafeProductsServer interface {
-	mustEmbedUnimplementedProductsServer()
+type UnsafeOrderServiceServer interface {
+	mustEmbedUnimplementedOrderServiceServer()
 }
 
-func RegisterProductsServer(s grpc.ServiceRegistrar, srv ProductsServer) {
-	s.RegisterService(&Products_ServiceDesc, srv)
+func RegisterOrderServiceServer(s grpc.ServiceRegistrar, srv OrderServiceServer) {
+	s.RegisterService(&OrderService_ServiceDesc, srv)
 }
 
-func _Products_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _OrderService_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).Ping(ctx, in)
+		return srv.(OrderServiceServer).Ping(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/Ping",
+		FullMethod: "/store.protobuf.order.OrderService/Ping",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).Ping(ctx, req.(*emptypb.Empty))
+		return srv.(OrderServiceServer).Ping(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_CreateOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _OrderService_CreateOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateOrderCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).CreateOrder(ctx, in)
+		return srv.(OrderServiceServer).CreateOrder(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/CreateOrder",
+		FullMethod: "/store.protobuf.order.OrderService/CreateOrder",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).CreateOrder(ctx, req.(*CreateOrderCommand))
+		return srv.(OrderServiceServer).CreateOrder(ctx, req.(*CreateOrderCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_UpdateOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _OrderService_UpdateOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateOrderCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).UpdateOrder(ctx, in)
+		return srv.(OrderServiceServer).UpdateOrder(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/UpdateOrder",
+		FullMethod: "/store.protobuf.order.OrderService/UpdateOrder",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).UpdateOrder(ctx, req.(*UpdateOrderCommand))
+		return srv.(OrderServiceServer).UpdateOrder(ctx, req.(*UpdateOrderCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_DeleteOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _OrderService_DeleteOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteOrderCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).DeleteOrder(ctx, in)
+		return srv.(OrderServiceServer).DeleteOrder(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/DeleteOrder",
+		FullMethod: "/store.protobuf.order.OrderService/DeleteOrder",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).DeleteOrder(ctx, req.(*DeleteOrderCommand))
+		return srv.(OrderServiceServer).DeleteOrder(ctx, req.(*DeleteOrderCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_FindOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _OrderService_FindOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OrderQuery)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).FindOrder(ctx, in)
+		return srv.(OrderServiceServer).FindOrder(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/FindOrder",
+		FullMethod: "/store.protobuf.order.OrderService/FindOrder",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).FindOrder(ctx, req.(*OrderQuery))
+		return srv.(OrderServiceServer).FindOrder(ctx, req.(*OrderQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_FindOrderItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _OrderService_FindOrderItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OrderItemQuery)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).FindOrderItem(ctx, in)
+		return srv.(OrderServiceServer).FindOrderItem(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/FindOrderItem",
+		FullMethod: "/store.protobuf.order.OrderService/FindOrderItem",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).FindOrderItem(ctx, req.(*OrderItemQuery))
+		return srv.(OrderServiceServer).FindOrderItem(ctx, req.(*OrderItemQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// Products_ServiceDesc is the grpc.ServiceDesc for Products service.
+// OrderService_ServiceDesc is the grpc.ServiceDesc for OrderService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var Products_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "store.protobuf.order.Products",
-	HandlerType: (*ProductsServer)(nil),
+var OrderService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "store.protobuf.order.OrderService",
+	HandlerType: (*OrderServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Ping",
-			Handler:    _Products_Ping_Handler,
+			Handler:    _OrderService_Ping_Handler,
 		},
 		{
 			MethodName: "CreateOrder",
-			Handler:    _Products_CreateOrder_Handler,
+			Handler:    _OrderService_CreateOrder_Handler,
 		},
 		{
 			MethodName: "UpdateOrder",
-			Handler:    _Products_UpdateOrder_Handler,
+			Handler:    _OrderService_UpdateOrder_Handler,
 		},
 		{
 			MethodName: "DeleteOrder",
-			Handler:    _Products_DeleteOrder_Handler,
+			Handler:    _OrderService_DeleteOrder_Handler,
 		},
 		{
 			MethodName: "FindOrder",
-			Handler:    _Products_FindOrder_Handler,
+			Handler:    _OrderService_FindOrder_Handler,
 		},
 		{
 			MethodName: "FindOrderItem",
-			Handler:    _Products_FindOrderItem_Handler,
+			Handler:    _OrderService_FindOrderItem_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

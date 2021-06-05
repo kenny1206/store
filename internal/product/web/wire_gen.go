@@ -40,11 +40,11 @@ func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
 	if err != nil {
 		return nil, err
 	}
-	productsServer := transport.NewGRPCServer(endpoints, l)
+	productServiceServer := transport.NewGRPCServer(endpoints, l)
 	webServer := &server{
 		c:          c,
 		l:          l,
-		gRPCServer: productsServer,
+		gRPCServer: productServiceServer,
 	}
 	return webServer, nil
 }

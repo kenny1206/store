@@ -16,10 +16,10 @@ import (
 // Requires gRPC-Go v1.32.0 or later.
 const _ = grpc.SupportPackageIsVersion7
 
-// ProductsClient is the client API for Products service.
+// PaymentServiceClient is the client API for PaymentService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type ProductsClient interface {
+type PaymentServiceClient interface {
 	Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error)
 	// CreatePayment create an payment
 	// response.Data: `Payment` , only id will be returned
@@ -34,63 +34,63 @@ type ProductsClient interface {
 	FindPayment(ctx context.Context, in *PaymentQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
 }
 
-type productsClient struct {
+type paymentServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewProductsClient(cc grpc.ClientConnInterface) ProductsClient {
-	return &productsClient{cc}
+func NewPaymentServiceClient(cc grpc.ClientConnInterface) PaymentServiceClient {
+	return &paymentServiceClient{cc}
 }
 
-func (c *productsClient) Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *paymentServiceClient) Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/Ping", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.payment.PaymentService/Ping", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) CreatePayment(ctx context.Context, in *CreatePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *paymentServiceClient) CreatePayment(ctx context.Context, in *CreatePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/CreatePayment", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.payment.PaymentService/CreatePayment", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) UpdatePayment(ctx context.Context, in *UpdatePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *paymentServiceClient) UpdatePayment(ctx context.Context, in *UpdatePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/UpdatePayment", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.payment.PaymentService/UpdatePayment", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) DeletePayment(ctx context.Context, in *DeletePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *paymentServiceClient) DeletePayment(ctx context.Context, in *DeletePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/DeletePayment", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.payment.PaymentService/DeletePayment", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) FindPayment(ctx context.Context, in *PaymentQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
+func (c *paymentServiceClient) FindPayment(ctx context.Context, in *PaymentQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
 	out := new(base.PaginationResponse)
-	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/FindPayment", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.payment.PaymentService/FindPayment", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// ProductsServer is the server API for Products service.
-// All implementations should embed UnimplementedProductsServer
+// PaymentServiceServer is the server API for PaymentService service.
+// All implementations should embed UnimplementedPaymentServiceServer
 // for forward compatibility
-type ProductsServer interface {
+type PaymentServiceServer interface {
 	Ping(context.Context, *emptypb.Empty) (*base.Response, error)
 	// CreatePayment create an payment
 	// response.Data: `Payment` , only id will be returned
@@ -105,153 +105,153 @@ type ProductsServer interface {
 	FindPayment(context.Context, *PaymentQuery) (*base.PaginationResponse, error)
 }
 
-// UnimplementedProductsServer should be embedded to have forward compatible implementations.
-type UnimplementedProductsServer struct {
+// UnimplementedPaymentServiceServer should be embedded to have forward compatible implementations.
+type UnimplementedPaymentServiceServer struct {
 }
 
-func (UnimplementedProductsServer) Ping(context.Context, *emptypb.Empty) (*base.Response, error) {
+func (UnimplementedPaymentServiceServer) Ping(context.Context, *emptypb.Empty) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
 }
-func (UnimplementedProductsServer) CreatePayment(context.Context, *CreatePaymentCommand) (*base.Response, error) {
+func (UnimplementedPaymentServiceServer) CreatePayment(context.Context, *CreatePaymentCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreatePayment not implemented")
 }
-func (UnimplementedProductsServer) UpdatePayment(context.Context, *UpdatePaymentCommand) (*base.Response, error) {
+func (UnimplementedPaymentServiceServer) UpdatePayment(context.Context, *UpdatePaymentCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdatePayment not implemented")
 }
-func (UnimplementedProductsServer) DeletePayment(context.Context, *DeletePaymentCommand) (*base.Response, error) {
+func (UnimplementedPaymentServiceServer) DeletePayment(context.Context, *DeletePaymentCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeletePayment not implemented")
 }
-func (UnimplementedProductsServer) FindPayment(context.Context, *PaymentQuery) (*base.PaginationResponse, error) {
+func (UnimplementedPaymentServiceServer) FindPayment(context.Context, *PaymentQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindPayment not implemented")
 }
 
-// UnsafeProductsServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ProductsServer will
+// UnsafePaymentServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to PaymentServiceServer will
 // result in compilation errors.
-type UnsafeProductsServer interface {
-	mustEmbedUnimplementedProductsServer()
+type UnsafePaymentServiceServer interface {
+	mustEmbedUnimplementedPaymentServiceServer()
 }
 
-func RegisterProductsServer(s grpc.ServiceRegistrar, srv ProductsServer) {
-	s.RegisterService(&Products_ServiceDesc, srv)
+func RegisterPaymentServiceServer(s grpc.ServiceRegistrar, srv PaymentServiceServer) {
+	s.RegisterService(&PaymentService_ServiceDesc, srv)
 }
 
-func _Products_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _PaymentService_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).Ping(ctx, in)
+		return srv.(PaymentServiceServer).Ping(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.payment.Products/Ping",
+		FullMethod: "/store.protobuf.payment.PaymentService/Ping",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).Ping(ctx, req.(*emptypb.Empty))
+		return srv.(PaymentServiceServer).Ping(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_CreatePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _PaymentService_CreatePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreatePaymentCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).CreatePayment(ctx, in)
+		return srv.(PaymentServiceServer).CreatePayment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.payment.Products/CreatePayment",
+		FullMethod: "/store.protobuf.payment.PaymentService/CreatePayment",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).CreatePayment(ctx, req.(*CreatePaymentCommand))
+		return srv.(PaymentServiceServer).CreatePayment(ctx, req.(*CreatePaymentCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_UpdatePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _PaymentService_UpdatePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdatePaymentCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).UpdatePayment(ctx, in)
+		return srv.(PaymentServiceServer).UpdatePayment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.payment.Products/UpdatePayment",
+		FullMethod: "/store.protobuf.payment.PaymentService/UpdatePayment",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).UpdatePayment(ctx, req.(*UpdatePaymentCommand))
+		return srv.(PaymentServiceServer).UpdatePayment(ctx, req.(*UpdatePaymentCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_DeletePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _PaymentService_DeletePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeletePaymentCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).DeletePayment(ctx, in)
+		return srv.(PaymentServiceServer).DeletePayment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.payment.Products/DeletePayment",
+		FullMethod: "/store.protobuf.payment.PaymentService/DeletePayment",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).DeletePayment(ctx, req.(*DeletePaymentCommand))
+		return srv.(PaymentServiceServer).DeletePayment(ctx, req.(*DeletePaymentCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_FindPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _PaymentService_FindPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(PaymentQuery)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).FindPayment(ctx, in)
+		return srv.(PaymentServiceServer).FindPayment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.payment.Products/FindPayment",
+		FullMethod: "/store.protobuf.payment.PaymentService/FindPayment",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).FindPayment(ctx, req.(*PaymentQuery))
+		return srv.(PaymentServiceServer).FindPayment(ctx, req.(*PaymentQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// Products_ServiceDesc is the grpc.ServiceDesc for Products service.
+// PaymentService_ServiceDesc is the grpc.ServiceDesc for PaymentService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var Products_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "store.protobuf.payment.Products",
-	HandlerType: (*ProductsServer)(nil),
+var PaymentService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "store.protobuf.payment.PaymentService",
+	HandlerType: (*PaymentServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Ping",
-			Handler:    _Products_Ping_Handler,
+			Handler:    _PaymentService_Ping_Handler,
 		},
 		{
 			MethodName: "CreatePayment",
-			Handler:    _Products_CreatePayment_Handler,
+			Handler:    _PaymentService_CreatePayment_Handler,
 		},
 		{
 			MethodName: "UpdatePayment",
-			Handler:    _Products_UpdatePayment_Handler,
+			Handler:    _PaymentService_UpdatePayment_Handler,
 		},
 		{
 			MethodName: "DeletePayment",
-			Handler:    _Products_DeletePayment_Handler,
+			Handler:    _PaymentService_DeletePayment_Handler,
 		},
 		{
 			MethodName: "FindPayment",
-			Handler:    _Products_FindPayment_Handler,
+			Handler:    _PaymentService_FindPayment_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

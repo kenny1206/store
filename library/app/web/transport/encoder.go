@@ -23,26 +23,28 @@ func EncodeGRPCResponse(_ context.Context, response interface{}) (interface{}, e
 
 // EncodeUnaryGRPCResponse covert unary data to *base.Response
 // the count of f must be 0 or 1, use ... here for optional
-func EncodeUnaryGRPCResponse(fun ...func(v interface{}) (proto.Message, error)) grpc.EncodeResponseFunc {
+func EncodeUnaryGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 	return func(_ context.Context, response interface{}) (interface{}, error) {
 		if f, ok := response.(endpoint.Failer); ok && f.Failed() != nil {
 			return ErrorResponse(f.Failed()), nil
 		}
-		if len(fun) == 0 || fun[0] == nil {
-			m, ok := response.(proto.Message)
-			if !ok {
-				return ErrorResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid response")), nil
-			}
+		m, ok := response.(proto.Message)
+		if ok {
 			return resultEncode(nil, m), nil
 		}
-		m, err := fun[0](response)
-		return resultEncode(err, m), nil
+
+		d, ok := reflect.New(reflect.Indirect(reflect.ValueOf(t)).Type()).Interface().(proto.Message)
+		if !ok {
+			return errorPaginationResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid type")), nil
+		}
+		err := JsonCoder(response, d)
+		return resultEncode(err, d), nil
 	}
 }
 
 // EncodePaginationGRPCResponse covert data list to *base.PaginationResponse
 // the count of f must be 0 or 1, use ... here for optional
-func EncodePaginationGRPCResponse(fun ...func(v interface{}) (proto.Message, error)) grpc.EncodeResponseFunc {
+func EncodePaginationGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 	return func(_ context.Context, response interface{}) (interface{}, error) {
 		if f, ok := response.(endpoint.Failer); ok && f.Failed() != nil {
 			return paginationEncode(f.Failed(), 0, nil), nil
@@ -62,15 +64,17 @@ func EncodePaginationGRPCResponse(fun ...func(v interface{}) (proto.Message, err
 		for i := 0; i < v.Len(); i++ {
 			idx := v.Index(i)
 			item := idx.Interface()
-			if len(fun) == 0 || fun[0] == nil {
-				m, ok := item.(proto.Message)
-				if !ok {
-					return errorPaginationResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid response")), nil
-				}
+			m, ok := item.(proto.Message)
+			if ok {
 				pms = append(pms, m)
 				continue
 			}
-			m, err := fun[0](item)
+
+			d, ok := reflect.New(reflect.Indirect(reflect.ValueOf(t)).Type()).Interface().(proto.Message)
+			if !ok {
+				return errorPaginationResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid type")), nil
+			}
+			err := JsonCoder(item, d)
 			if err != nil {
 				return errorPaginationResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid response")), nil
 			}
@@ -79,6 +83,7 @@ func EncodePaginationGRPCResponse(fun ...func(v interface{}) (proto.Message, err
 		return paginationEncode(nil, resp.Total, pms), nil
 	}
 }
+
 
 func defaultResponse() *base.Response {
 	r := &dto.Default

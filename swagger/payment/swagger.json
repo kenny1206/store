@@ -18,7 +18,7 @@
     "/payment": {
       "get": {
         "summary": "FindPayment find payments by the conditions\nresponse.Data: `[]Payment`",
-        "operationId": "Products_FindPayment",
+        "operationId": "PaymentService_FindPayment",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -50,12 +50,12 @@
           }
         ],
         "tags": [
-          "Products"
+          "PaymentService"
         ]
       },
       "post": {
         "summary": "CreatePayment create an payment\nresponse.Data: `Payment` , only id will be returned",
-        "operationId": "Products_CreatePayment",
+        "operationId": "PaymentService_CreatePayment",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -81,12 +81,12 @@
           }
         ],
         "tags": [
-          "Products"
+          "PaymentService"
         ]
       },
       "put": {
         "summary": "DeletePayment delete an payment",
-        "operationId": "Products_DeletePayment",
+        "operationId": "PaymentService_DeletePayment",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -102,13 +102,13 @@
           }
         },
         "tags": [
-          "Products"
+          "PaymentService"
         ]
       }
     },
     "/v1/ping": {
       "get": {
-        "operationId": "Products_Ping",
+        "operationId": "PaymentService_Ping",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -124,7 +124,7 @@
           }
         },
         "tags": [
-          "Products"
+          "PaymentService"
         ]
       }
     }

@@ -15,7 +15,7 @@
     "application/json"
   ],
   "paths": {
-    "/allocate-inventory": {
+    "/v1/allocate-inventory": {
       "post": {
         "summary": "AllocateInventory deduct the stock of variants",
         "operationId": "ProductService_AllocateInventory",
@@ -48,7 +48,29 @@
         ]
       }
     },
-    "/product": {
+    "/v1/ping": {
+      "get": {
+        "operationId": "ProductService_Ping",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protobufbaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "tags": [
+          "ProductService"
+        ]
+      }
+    },
+    "/v1/product": {
       "get": {
         "summary": "FindProduct find products by the conditions\nresponse.Data: `[]Product`",
         "operationId": "ProductService_FindProduct",
@@ -220,28 +242,6 @@
             }
           }
         ],
-        "tags": [
-          "ProductService"
-        ]
-      }
-    },
-    "/v1/ping": {
-      "get": {
-        "operationId": "ProductService_Ping",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/protobufbaseResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/runtimeError"
-            }
-          }
-        },
         "tags": [
           "ProductService"
         ]

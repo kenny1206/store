@@ -1,6 +1,9 @@
 package service
 
 import (
+	"context"
+	"go.uber.org/zap"
+	"store/internal/product/application/cqe"
 	"store/internal/product/domain/repository"
 	"store/internal/product/domain/service"
 	"store/library/log"
@@ -30,4 +33,9 @@ func New(opts ...OptionFunc) (*Service, error) {
 	s.ds = ds
 
 	return s, nil
+}
+
+func (s *Service) AllocateInventory(ctx context.Context, cmd *cqe.AllocateInventoryCommand) error {
+	s.l.Debug("allocated inventory", zap.Any("variants", cmd.Variants))
+	return nil
 }

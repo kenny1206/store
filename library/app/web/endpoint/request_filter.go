@@ -15,17 +15,20 @@ type Field struct {
 	Required    bool
 }
 
-var DefaultFields = []Field{
-	{"X-APP-ID", "AppID", true},
+var UserFields = []Field{
 	{"X-USER-ID", "UserID", true},
-	{"X-USERNAME", "Username", false},
+}
+
+var XIDField = Field{
+	ContextName: "XID",
+	FieldName:   "XID",
 }
 
 func RequestFilter(fields ...Field) endpoint.Middleware {
 	return func(next endpoint.Endpoint) endpoint.Endpoint {
 		return func(ctx context.Context, request interface{}) (response interface{}, err error) {
 			if fields == nil {
-				fields = DefaultFields
+				fields = UserFields
 			}
 			value := reflect.Indirect(reflect.ValueOf(request))
 			md, _ := metadata.FromIncomingContext(ctx)
