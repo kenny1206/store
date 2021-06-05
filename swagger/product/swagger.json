@@ -269,7 +269,7 @@
           "type": "string",
           "format": "int64"
         },
-        "items": {
+        "variants": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/productVariant"
