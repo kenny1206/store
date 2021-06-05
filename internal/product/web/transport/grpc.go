@@ -14,11 +14,27 @@ import (
 type gRPCServer struct {
 }
 
+func (g gRPCServer) CreateProduct(ctx context.Context, command *product.CreateProductCommand) (*base.Response, error) {
+	panic("implement me")
+}
+
+func (g gRPCServer) UpdateProduct(ctx context.Context, command *product.UpdateProductCommand) (*base.Response, error) {
+	panic("implement me")
+}
+
+func (g gRPCServer) DeleteProduct(ctx context.Context, command *product.DeleteProductCommand) (*base.Response, error) {
+	panic("implement me")
+}
+
+func (g gRPCServer) FindProduct(ctx context.Context, query *product.ProductQuery) (*base.PaginationResponse, error) {
+	panic("implement me")
+}
+
 func (g gRPCServer) Ping(ctx context.Context, empty *emptypb.Empty) (*base.Response, error) {
 	panic("implement me")
 }
 
-func NewGRPCServer(endpoints *endpoint.Endpoints, l *log.Logger) product.ProductsServer {
+func NewGRPCServer(endpoints *endpoint.Endpoints, l *log.Logger) product.ProductServiceServer {
 	options := []grpc.ServerOption{
 		grpc.ServerErrorHandler(transport.NewLogErrorHandler(l)),
 	}

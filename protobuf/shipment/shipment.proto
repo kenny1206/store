@@ -15,7 +15,7 @@ message Shipment {
   int32 method_id = 5;
   string tracking_number = 6;
   int32 state = 7;
-  string remarks = 8;
+  string remark = 8;
 }
 
 message CreateShipmentCommand {
@@ -23,7 +23,7 @@ message CreateShipmentCommand {
   int64 order_id = 2;
   int32 method_id = 3;
   string tracking_number = 4;
-  string remarks = 6;
+  string remark = 6;
 }
 
 message UpdateShipmentCommand {
@@ -32,12 +32,12 @@ message UpdateShipmentCommand {
   int32 method_id = 3;
   string tracking_number = 4;
   int32 state = 5;
-  string remarks = 6;
+  string remark = 6;
 }
 
-message CancelShipmentCommand {
+message DeleteShipmentCommand {
   int64 id = 1;
-  string remarks = 2;
+  string remark = 2;
 }
 
 message ShipmentQuery {

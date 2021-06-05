@@ -16,10 +16,10 @@ import (
 // Requires gRPC-Go v1.32.0 or later.
 const _ = grpc.SupportPackageIsVersion7
 
-// ProductsClient is the client API for Products service.
+// ProductServiceClient is the client API for ProductService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-type ProductsClient interface {
+type ProductServiceClient interface {
 	Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error)
 	// CreateProduct create an product
 	// response.Data: `Product` , only id will be returned
@@ -35,63 +35,63 @@ type ProductsClient interface {
 	FindProduct(ctx context.Context, in *ProductQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
 }
 
-type productsClient struct {
+type productServiceClient struct {
 	cc grpc.ClientConnInterface
 }
 
-func NewProductsClient(cc grpc.ClientConnInterface) ProductsClient {
-	return &productsClient{cc}
+func NewProductServiceClient(cc grpc.ClientConnInterface) ProductServiceClient {
+	return &productServiceClient{cc}
 }
 
-func (c *productsClient) Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productServiceClient) Ping(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.product.Products/Ping", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/Ping", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) CreateProduct(ctx context.Context, in *CreateProductCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productServiceClient) CreateProduct(ctx context.Context, in *CreateProductCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.product.Products/CreateProduct", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/CreateProduct", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) UpdateProduct(ctx context.Context, in *UpdateProductCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productServiceClient) UpdateProduct(ctx context.Context, in *UpdateProductCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.product.Products/UpdateProduct", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/UpdateProduct", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) DeleteProduct(ctx context.Context, in *DeleteProductCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productServiceClient) DeleteProduct(ctx context.Context, in *DeleteProductCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.product.Products/DeleteProduct", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/DeleteProduct", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *productsClient) FindProduct(ctx context.Context, in *ProductQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
+func (c *productServiceClient) FindProduct(ctx context.Context, in *ProductQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
 	out := new(base.PaginationResponse)
-	err := c.cc.Invoke(ctx, "/store.protobuf.product.Products/FindProduct", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/FindProduct", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// ProductsServer is the server API for Products service.
-// All implementations should embed UnimplementedProductsServer
+// ProductServiceServer is the server API for ProductService service.
+// All implementations should embed UnimplementedProductServiceServer
 // for forward compatibility
-type ProductsServer interface {
+type ProductServiceServer interface {
 	Ping(context.Context, *emptypb.Empty) (*base.Response, error)
 	// CreateProduct create an product
 	// response.Data: `Product` , only id will be returned
@@ -107,153 +107,153 @@ type ProductsServer interface {
 	FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error)
 }
 
-// UnimplementedProductsServer should be embedded to have forward compatible implementations.
-type UnimplementedProductsServer struct {
+// UnimplementedProductServiceServer should be embedded to have forward compatible implementations.
+type UnimplementedProductServiceServer struct {
 }
 
-func (UnimplementedProductsServer) Ping(context.Context, *emptypb.Empty) (*base.Response, error) {
+func (UnimplementedProductServiceServer) Ping(context.Context, *emptypb.Empty) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
 }
-func (UnimplementedProductsServer) CreateProduct(context.Context, *CreateProductCommand) (*base.Response, error) {
+func (UnimplementedProductServiceServer) CreateProduct(context.Context, *CreateProductCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateProduct not implemented")
 }
-func (UnimplementedProductsServer) UpdateProduct(context.Context, *UpdateProductCommand) (*base.Response, error) {
+func (UnimplementedProductServiceServer) UpdateProduct(context.Context, *UpdateProductCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateProduct not implemented")
 }
-func (UnimplementedProductsServer) DeleteProduct(context.Context, *DeleteProductCommand) (*base.Response, error) {
+func (UnimplementedProductServiceServer) DeleteProduct(context.Context, *DeleteProductCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteProduct not implemented")
 }
-func (UnimplementedProductsServer) FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error) {
+func (UnimplementedProductServiceServer) FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindProduct not implemented")
 }
 
-// UnsafeProductsServer may be embedded to opt out of forward compatibility for this service.
-// Use of this interface is not recommended, as added methods to ProductsServer will
+// UnsafeProductServiceServer may be embedded to opt out of forward compatibility for this service.
+// Use of this interface is not recommended, as added methods to ProductServiceServer will
 // result in compilation errors.
-type UnsafeProductsServer interface {
-	mustEmbedUnimplementedProductsServer()
+type UnsafeProductServiceServer interface {
+	mustEmbedUnimplementedProductServiceServer()
 }
 
-func RegisterProductsServer(s grpc.ServiceRegistrar, srv ProductsServer) {
-	s.RegisterService(&Products_ServiceDesc, srv)
+func RegisterProductServiceServer(s grpc.ServiceRegistrar, srv ProductServiceServer) {
+	s.RegisterService(&ProductService_ServiceDesc, srv)
 }
 
-func _Products_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ProductService_Ping_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).Ping(ctx, in)
+		return srv.(ProductServiceServer).Ping(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.product.Products/Ping",
+		FullMethod: "/store.protobuf.product.ProductService/Ping",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).Ping(ctx, req.(*emptypb.Empty))
+		return srv.(ProductServiceServer).Ping(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_CreateProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ProductService_CreateProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CreateProductCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).CreateProduct(ctx, in)
+		return srv.(ProductServiceServer).CreateProduct(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.product.Products/CreateProduct",
+		FullMethod: "/store.protobuf.product.ProductService/CreateProduct",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).CreateProduct(ctx, req.(*CreateProductCommand))
+		return srv.(ProductServiceServer).CreateProduct(ctx, req.(*CreateProductCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_UpdateProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ProductService_UpdateProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpdateProductCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).UpdateProduct(ctx, in)
+		return srv.(ProductServiceServer).UpdateProduct(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.product.Products/UpdateProduct",
+		FullMethod: "/store.protobuf.product.ProductService/UpdateProduct",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).UpdateProduct(ctx, req.(*UpdateProductCommand))
+		return srv.(ProductServiceServer).UpdateProduct(ctx, req.(*UpdateProductCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_DeleteProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ProductService_DeleteProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeleteProductCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).DeleteProduct(ctx, in)
+		return srv.(ProductServiceServer).DeleteProduct(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.product.Products/DeleteProduct",
+		FullMethod: "/store.protobuf.product.ProductService/DeleteProduct",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).DeleteProduct(ctx, req.(*DeleteProductCommand))
+		return srv.(ProductServiceServer).DeleteProduct(ctx, req.(*DeleteProductCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_FindProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ProductService_FindProduct_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ProductQuery)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).FindProduct(ctx, in)
+		return srv.(ProductServiceServer).FindProduct(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.product.Products/FindProduct",
+		FullMethod: "/store.protobuf.product.ProductService/FindProduct",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).FindProduct(ctx, req.(*ProductQuery))
+		return srv.(ProductServiceServer).FindProduct(ctx, req.(*ProductQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-// Products_ServiceDesc is the grpc.ServiceDesc for Products service.
+// ProductService_ServiceDesc is the grpc.ServiceDesc for ProductService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
-var Products_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "store.protobuf.product.Products",
-	HandlerType: (*ProductsServer)(nil),
+var ProductService_ServiceDesc = grpc.ServiceDesc{
+	ServiceName: "store.protobuf.product.ProductService",
+	HandlerType: (*ProductServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
 			MethodName: "Ping",
-			Handler:    _Products_Ping_Handler,
+			Handler:    _ProductService_Ping_Handler,
 		},
 		{
 			MethodName: "CreateProduct",
-			Handler:    _Products_CreateProduct_Handler,
+			Handler:    _ProductService_CreateProduct_Handler,
 		},
 		{
 			MethodName: "UpdateProduct",
-			Handler:    _Products_UpdateProduct_Handler,
+			Handler:    _ProductService_UpdateProduct_Handler,
 		},
 		{
 			MethodName: "DeleteProduct",
-			Handler:    _Products_DeleteProduct_Handler,
+			Handler:    _ProductService_DeleteProduct_Handler,
 		},
 		{
 			MethodName: "FindProduct",
-			Handler:    _Products_FindProduct_Handler,
+			Handler:    _ProductService_FindProduct_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

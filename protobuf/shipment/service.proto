@@ -46,9 +46,8 @@ service ShipmentService {
     };
   }
 
-  // CancelShipment cancel an shipment
-  // change the shipment status to cancel if cancellable
-  rpc CancelShipment (CancelShipmentCommand) returns (base.Response) {
+  // DeleteShipment delete an shipment
+  rpc DeleteShipment (DeleteShipmentCommand) returns (base.Response) {
     option (google.api.http) = {
         put: "/shipment"
     };

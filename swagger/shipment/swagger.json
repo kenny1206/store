@@ -91,8 +91,8 @@
         ]
       },
       "put": {
-        "summary": "CancelShipment cancel an shipment\nchange the shipment status to cancel if cancellable",
-        "operationId": "ShipmentService_CancelShipment",
+        "summary": "DeleteShipment delete an shipment",
+        "operationId": "ShipmentService_DeleteShipment",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -227,7 +227,7 @@
         "tracking_number": {
           "type": "string"
         },
-        "remarks": {
+        "remark": {
           "type": "string"
         }
       }
@@ -254,7 +254,7 @@
           "type": "integer",
           "format": "int32"
         },
-        "remarks": {
+        "remark": {
           "type": "string"
         }
       }

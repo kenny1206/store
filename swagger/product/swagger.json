@@ -18,7 +18,7 @@
     "/product": {
       "get": {
         "summary": "FindProduct find products by the conditions\nresponse.Data: `[]Product`",
-        "operationId": "Products_FindProduct",
+        "operationId": "ProductService_FindProduct",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -90,12 +90,48 @@
           }
         ],
         "tags": [
-          "Products"
+          "ProductService"
+        ]
+      },
+      "delete": {
+        "summary": "DeleteProduct delete an product\nchange the product status to delete if deletable",
+        "operationId": "ProductService_DeleteProduct",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protobufbaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "product_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "int64"
+          },
+          {
+            "name": "remark",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "ProductService"
         ]
       },
       "post": {
         "summary": "CreateProduct create an product\nresponse.Data: `Product` , only id will be returned",
-        "operationId": "Products_CreateProduct",
+        "operationId": "ProductService_CreateProduct",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -121,12 +157,12 @@
           }
         ],
         "tags": [
-          "Products"
+          "ProductService"
         ]
       },
       "put": {
-        "summary": "DeleteProduct delete an product\nchange the product status to delete if deletable",
-        "operationId": "Products_DeleteProduct",
+        "summary": "UpdateProduct update an product\nresponse.Data: `Product`",
+        "operationId": "ProductService_UpdateProduct",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -141,14 +177,24 @@
             }
           }
         },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/productUpdateProductCommand"
+            }
+          }
+        ],
         "tags": [
-          "Products"
+          "ProductService"
         ]
       }
     },
     "/v1/ping": {
       "get": {
-        "operationId": "Products_Ping",
+        "operationId": "ProductService_Ping",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -164,7 +210,7 @@
           }
         },
         "tags": [
-          "Products"
+          "ProductService"
         ]
       }
     }

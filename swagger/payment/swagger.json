@@ -85,8 +85,8 @@
         ]
       },
       "put": {
-        "summary": "CancelPayment cancel an payment\nchange the payment status to cancel if cancellable",
-        "operationId": "Products_CancelPayment",
+        "summary": "DeletePayment delete an payment",
+        "operationId": "Products_DeletePayment",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -172,7 +172,7 @@
           "type": "number",
           "format": "float"
         },
-        "remarks": {
+        "remark": {
           "type": "string"
         }
       }
@@ -203,7 +203,7 @@
           "type": "integer",
           "format": "int32"
         },
-        "remarks": {
+        "remark": {
           "type": "string"
         }
       }

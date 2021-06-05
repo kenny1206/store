@@ -16,7 +16,7 @@ message Payment {
   string currency_code = 6;
   float amount = 7;
   int32 state = 8;
-  string remarks = 9;
+  string remark = 9;
 }
 
 message CreatePaymentCommand {
@@ -25,7 +25,7 @@ message CreatePaymentCommand {
   int32 method_id = 3;
   string currency_code = 4;
   float amount = 5;
-  string remarks = 7;
+  string remark = 7;
 }
 
 message UpdatePaymentCommand {
@@ -35,10 +35,10 @@ message UpdatePaymentCommand {
   string currency_code = 4;
   float amount = 5;
   int32 state = 6;
-  string remarks = 7;
+  string remark = 7;
 }
 
-message CancelPaymentCommand {
+message DeletePaymentCommand {
   int64 id = 1;
 }
 

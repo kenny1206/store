@@ -15,4 +15,6 @@ go install \
     github.com/grpc-ecosystem/grpc-gateway/protoc-gen-swagger \
     github.com/golang/protobuf/protoc-gen-go
 
-docker-compose -f docker-compose.yml build --force-rm
+go mod vendor
+
+docker-compose -p $APP_NAME -f docker-compose.yml build --force-rm

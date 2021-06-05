@@ -57,7 +57,7 @@ enum CancelOrderReason {
   CANCEL_ORDER_REASON_DEFAULT = 0;
 }
 
-message CancelOrderCommand {
+message DeleteOrderCommand {
   int64 order_id = 1;
   CancelOrderReason reason = 2;
   string remark = 3;

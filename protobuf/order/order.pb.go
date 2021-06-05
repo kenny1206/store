@@ -463,7 +463,7 @@ func (x *UpdateOrderCommand) GetRemark() string {
 	return ""
 }
 
-type CancelOrderCommand struct {
+type DeleteOrderCommand struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
@@ -473,8 +473,8 @@ type CancelOrderCommand struct {
 	Remark  string            `protobuf:"bytes,3,opt,name=remark,proto3" json:"remark,omitempty"`
 }
 
-func (x *CancelOrderCommand) Reset() {
-	*x = CancelOrderCommand{}
+func (x *DeleteOrderCommand) Reset() {
+	*x = DeleteOrderCommand{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_order_order_proto_msgTypes[4]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -482,13 +482,13 @@ func (x *CancelOrderCommand) Reset() {
 	}
 }
 
-func (x *CancelOrderCommand) String() string {
+func (x *DeleteOrderCommand) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CancelOrderCommand) ProtoMessage() {}
+func (*DeleteOrderCommand) ProtoMessage() {}
 
-func (x *CancelOrderCommand) ProtoReflect() protoreflect.Message {
+func (x *DeleteOrderCommand) ProtoReflect() protoreflect.Message {
 	mi := &file_order_order_proto_msgTypes[4]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -500,26 +500,26 @@ func (x *CancelOrderCommand) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CancelOrderCommand.ProtoReflect.Descriptor instead.
-func (*CancelOrderCommand) Descriptor() ([]byte, []int) {
+// Deprecated: Use DeleteOrderCommand.ProtoReflect.Descriptor instead.
+func (*DeleteOrderCommand) Descriptor() ([]byte, []int) {
 	return file_order_order_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *CancelOrderCommand) GetOrderId() int64 {
+func (x *DeleteOrderCommand) GetOrderId() int64 {
 	if x != nil {
 		return x.OrderId
 	}
 	return 0
 }
 
-func (x *CancelOrderCommand) GetReason() CancelOrderReason {
+func (x *DeleteOrderCommand) GetReason() CancelOrderReason {
 	if x != nil {
 		return x.Reason
 	}
 	return CancelOrderReason_CANCEL_ORDER_REASON_DEFAULT
 }
 
-func (x *CancelOrderCommand) GetRemark() string {
+func (x *DeleteOrderCommand) GetRemark() string {
 	if x != nil {
 		return x.Remark
 	}
@@ -754,7 +754,7 @@ var file_order_order_proto_rawDesc = []byte{
 	0x73, 0x5f, 0x69, 0x64, 0x18, 0x04, 0x20, 0x01, 0x28, 0x03, 0x52, 0x09, 0x61, 0x64, 0x64, 0x72,
 	0x65, 0x73, 0x73, 0x49, 0x64, 0x12, 0x16, 0x0a, 0x06, 0x72, 0x65, 0x6d, 0x61, 0x72, 0x6b, 0x18,
 	0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x06, 0x72, 0x65, 0x6d, 0x61, 0x72, 0x6b, 0x22, 0x88, 0x01,
-	0x0a, 0x12, 0x43, 0x61, 0x6e, 0x63, 0x65, 0x6c, 0x4f, 0x72, 0x64, 0x65, 0x72, 0x43, 0x6f, 0x6d,
+	0x0a, 0x12, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x4f, 0x72, 0x64, 0x65, 0x72, 0x43, 0x6f, 0x6d,
 	0x6d, 0x61, 0x6e, 0x64, 0x12, 0x19, 0x0a, 0x08, 0x6f, 0x72, 0x64, 0x65, 0x72, 0x5f, 0x69, 0x64,
 	0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x07, 0x6f, 0x72, 0x64, 0x65, 0x72, 0x49, 0x64, 0x12,
 	0x3f, 0x0a, 0x06, 0x72, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0e, 0x32,
@@ -809,7 +809,7 @@ var file_order_order_proto_goTypes = []interface{}{
 	(*OrderItem)(nil),              // 2: store.protobuf.order.OrderItem
 	(*CreateOrderCommand)(nil),     // 3: store.protobuf.order.CreateOrderCommand
 	(*UpdateOrderCommand)(nil),     // 4: store.protobuf.order.UpdateOrderCommand
-	(*CancelOrderCommand)(nil),     // 5: store.protobuf.order.CancelOrderCommand
+	(*DeleteOrderCommand)(nil),     // 5: store.protobuf.order.DeleteOrderCommand
 	(*OrderQuery)(nil),             // 6: store.protobuf.order.OrderQuery
 	(*OrderItemQuery)(nil),         // 7: store.protobuf.order.OrderItemQuery
 	nil,                            // 8: store.protobuf.order.Order.ExtrasEntry
@@ -825,7 +825,7 @@ var file_order_order_proto_depIdxs = []int32{
 	9,  // 4: store.protobuf.order.OrderItem.updated_at:type_name -> google.protobuf.Timestamp
 	10, // 5: store.protobuf.order.CreateOrderCommand.items:type_name -> store.protobuf.product.VariantRequest
 	10, // 6: store.protobuf.order.UpdateOrderCommand.items:type_name -> store.protobuf.product.VariantRequest
-	0,  // 7: store.protobuf.order.CancelOrderCommand.reason:type_name -> store.protobuf.order.CancelOrderReason
+	0,  // 7: store.protobuf.order.DeleteOrderCommand.reason:type_name -> store.protobuf.order.CancelOrderReason
 	9,  // 8: store.protobuf.order.OrderQuery.began_at:type_name -> google.protobuf.Timestamp
 	9,  // 9: store.protobuf.order.OrderQuery.ended_at:type_name -> google.protobuf.Timestamp
 	11, // 10: store.protobuf.order.Order.ExtrasEntry.value:type_name -> google.protobuf.Any
@@ -891,7 +891,7 @@ func file_order_order_proto_init() {
 			}
 		}
 		file_order_order_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*CancelOrderCommand); i {
+			switch v := v.(*DeleteOrderCommand); i {
 			case 0:
 				return &v.state
 			case 1:

@@ -46,11 +46,10 @@ service Products {
     };
   }
 
-  // CancelOrder cancel an order
-  // change the order status to cancel if cancellable
-  rpc CancelOrder (CancelOrderCommand) returns (base.Response) {
+  // DeleteOrder delete an order
+  rpc DeleteOrder (DeleteOrderCommand) returns (base.Response) {
     option (google.api.http) = {
-        put: "/order"
+        delete: "/order"
     };
   }
 

@@ -87,6 +87,52 @@
           "Products"
         ]
       },
+      "delete": {
+        "summary": "DeleteOrder delete an order",
+        "operationId": "Products_DeleteOrder",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protobufbaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "int64"
+          },
+          {
+            "name": "reason",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "CANCEL_ORDER_REASON_DEFAULT"
+            ],
+            "default": "CANCEL_ORDER_REASON_DEFAULT"
+          },
+          {
+            "name": "remark",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Products"
+        ]
+      },
       "post": {
         "summary": "CreateOrder create an order\nresponse.Data: `Order` , only order id will be returned",
         "operationId": "Products_CreateOrder",
@@ -119,8 +165,8 @@
         ]
       },
       "put": {
-        "summary": "CancelOrder cancel an order\nchange the order status to cancel if cancellable",
-        "operationId": "Products_CancelOrder",
+        "summary": "UpdateOrder update an order\nresponse.Data: `Order`",
+        "operationId": "Products_UpdateOrder",
         "responses": {
           "200": {
             "description": "A successful response.",
@@ -135,6 +181,16 @@
             }
           }
         },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/orderUpdateOrderCommand"
+            }
+          }
+        ],
         "tags": [
           "Products"
         ]

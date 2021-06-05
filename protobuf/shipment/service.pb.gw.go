@@ -121,37 +121,37 @@ func local_request_ShipmentService_UpdateShipment_0(ctx context.Context, marshal
 }
 
 var (
-	filter_ShipmentService_CancelShipment_0 = &utilities.DoubleArray{Encoding: map[string]int{}, Base: []int(nil), Check: []int(nil)}
+	filter_ShipmentService_DeleteShipment_0 = &utilities.DoubleArray{Encoding: map[string]int{}, Base: []int(nil), Check: []int(nil)}
 )
 
-func request_ShipmentService_CancelShipment_0(ctx context.Context, marshaler runtime.Marshaler, client ShipmentServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq CancelShipmentCommand
+func request_ShipmentService_DeleteShipment_0(ctx context.Context, marshaler runtime.Marshaler, client ShipmentServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var protoReq DeleteShipmentCommand
 	var metadata runtime.ServerMetadata
 
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	if err := runtime.PopulateQueryParameters(&protoReq, req.Form, filter_ShipmentService_CancelShipment_0); err != nil {
+	if err := runtime.PopulateQueryParameters(&protoReq, req.Form, filter_ShipmentService_DeleteShipment_0); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
 
-	msg, err := client.CancelShipment(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
+	msg, err := client.DeleteShipment(ctx, &protoReq, grpc.Header(&metadata.HeaderMD), grpc.Trailer(&metadata.TrailerMD))
 	return msg, metadata, err
 
 }
 
-func local_request_ShipmentService_CancelShipment_0(ctx context.Context, marshaler runtime.Marshaler, server ShipmentServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq CancelShipmentCommand
+func local_request_ShipmentService_DeleteShipment_0(ctx context.Context, marshaler runtime.Marshaler, server ShipmentServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
+	var protoReq DeleteShipmentCommand
 	var metadata runtime.ServerMetadata
 
 	if err := req.ParseForm(); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
-	if err := runtime.PopulateQueryParameters(&protoReq, req.Form, filter_ShipmentService_CancelShipment_0); err != nil {
+	if err := runtime.PopulateQueryParameters(&protoReq, req.Form, filter_ShipmentService_DeleteShipment_0); err != nil {
 		return nil, metadata, status.Errorf(codes.InvalidArgument, "%v", err)
 	}
 
-	msg, err := server.CancelShipment(ctx, &protoReq)
+	msg, err := server.DeleteShipment(ctx, &protoReq)
 	return msg, metadata, err
 
 }
@@ -267,7 +267,7 @@ func RegisterShipmentServiceHandlerServer(ctx context.Context, mux *runtime.Serv
 
 	})
 
-	mux.Handle("PUT", pattern_ShipmentService_CancelShipment_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle("PUT", pattern_ShipmentService_DeleteShipment_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		var stream runtime.ServerTransportStream
@@ -278,7 +278,7 @@ func RegisterShipmentServiceHandlerServer(ctx context.Context, mux *runtime.Serv
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := local_request_ShipmentService_CancelShipment_0(rctx, inboundMarshaler, server, req, pathParams)
+		resp, md, err := local_request_ShipmentService_DeleteShipment_0(rctx, inboundMarshaler, server, req, pathParams)
 		md.HeaderMD, md.TrailerMD = metadata.Join(md.HeaderMD, stream.Header()), metadata.Join(md.TrailerMD, stream.Trailer())
 		ctx = runtime.NewServerMetadataContext(ctx, md)
 		if err != nil {
@@ -286,7 +286,7 @@ func RegisterShipmentServiceHandlerServer(ctx context.Context, mux *runtime.Serv
 			return
 		}
 
-		forward_ShipmentService_CancelShipment_0(ctx, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+		forward_ShipmentService_DeleteShipment_0(ctx, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 
 	})
 
@@ -414,7 +414,7 @@ func RegisterShipmentServiceHandlerClient(ctx context.Context, mux *runtime.Serv
 
 	})
 
-	mux.Handle("PUT", pattern_ShipmentService_CancelShipment_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
+	mux.Handle("PUT", pattern_ShipmentService_DeleteShipment_0, func(w http.ResponseWriter, req *http.Request, pathParams map[string]string) {
 		ctx, cancel := context.WithCancel(req.Context())
 		defer cancel()
 		inboundMarshaler, outboundMarshaler := runtime.MarshalerForRequest(mux, req)
@@ -423,14 +423,14 @@ func RegisterShipmentServiceHandlerClient(ctx context.Context, mux *runtime.Serv
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
-		resp, md, err := request_ShipmentService_CancelShipment_0(rctx, inboundMarshaler, client, req, pathParams)
+		resp, md, err := request_ShipmentService_DeleteShipment_0(rctx, inboundMarshaler, client, req, pathParams)
 		ctx = runtime.NewServerMetadataContext(ctx, md)
 		if err != nil {
 			runtime.HTTPError(ctx, mux, outboundMarshaler, w, req, err)
 			return
 		}
 
-		forward_ShipmentService_CancelShipment_0(ctx, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
+		forward_ShipmentService_DeleteShipment_0(ctx, mux, outboundMarshaler, w, req, resp, mux.GetForwardResponseOptions()...)
 
 	})
 
@@ -464,7 +464,7 @@ var (
 
 	pattern_ShipmentService_UpdateShipment_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"shipment"}, "", runtime.AssumeColonVerbOpt(true)))
 
-	pattern_ShipmentService_CancelShipment_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"shipment"}, "", runtime.AssumeColonVerbOpt(true)))
+	pattern_ShipmentService_DeleteShipment_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"shipment"}, "", runtime.AssumeColonVerbOpt(true)))
 
 	pattern_ShipmentService_FindShipment_0 = runtime.MustPattern(runtime.NewPattern(1, []int{2, 0}, []string{"shipment"}, "", runtime.AssumeColonVerbOpt(true)))
 )
@@ -476,7 +476,7 @@ var (
 
 	forward_ShipmentService_UpdateShipment_0 = runtime.ForwardResponseMessage
 
-	forward_ShipmentService_CancelShipment_0 = runtime.ForwardResponseMessage
+	forward_ShipmentService_DeleteShipment_0 = runtime.ForwardResponseMessage
 
 	forward_ShipmentService_FindShipment_0 = runtime.ForwardResponseMessage
 )

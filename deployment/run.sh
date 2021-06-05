@@ -6,4 +6,4 @@ cd "$(dirname "$0")" || exit
 
 docker network create store || true
 
-docker-compose up -d
+docker-compose -p $APP_NAME up -d

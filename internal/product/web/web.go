@@ -15,14 +15,14 @@ import (
 type server struct {
 	c          config.App
 	l          *log.Logger
-	gRPCServer product.ProductsServer
+	gRPCServer product.ProductServiceServer
 }
 
 func (s *server) Run() error {
 	return web.Exec(func(ctx context.Context, mux *runtime.ServeMux, endpoint string, opts []grpc.DialOption) error {
-		return product.RegisterProductsHandlerFromEndpoint(ctx, mux, endpoint, opts)
+		return product.RegisterProductServiceHandlerFromEndpoint(ctx, mux, endpoint, opts)
 	}, func(srv *grpc.Server) {
-		product.RegisterProductsServer(srv, s.gRPCServer)
+		product.RegisterProductServiceServer(srv, s.gRPCServer)
 	}, s.l, s.c, nil)
 }
 

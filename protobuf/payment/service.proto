@@ -46,9 +46,8 @@ service Products {
     };
   }
 
-  // CancelPayment cancel an payment
-  // change the payment status to cancel if cancellable
-  rpc CancelPayment (CancelPaymentCommand) returns (base.Response) {
+  // DeletePayment delete an payment
+  rpc DeletePayment (DeletePaymentCommand) returns (base.Response) {
     option (google.api.http) = {
         put: "/payment"
     };

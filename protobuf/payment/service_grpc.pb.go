@@ -27,9 +27,8 @@ type ProductsClient interface {
 	// UpdatePayment update an payment
 	// response.Data: `Payment`
 	UpdatePayment(ctx context.Context, in *UpdatePaymentCommand, opts ...grpc.CallOption) (*base.Response, error)
-	// CancelPayment cancel an payment
-	// change the payment status to cancel if cancellable
-	CancelPayment(ctx context.Context, in *CancelPaymentCommand, opts ...grpc.CallOption) (*base.Response, error)
+	// DeletePayment delete an payment
+	DeletePayment(ctx context.Context, in *DeletePaymentCommand, opts ...grpc.CallOption) (*base.Response, error)
 	// FindPayment find payments by the conditions
 	// response.Data: `[]Payment`
 	FindPayment(ctx context.Context, in *PaymentQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
@@ -70,9 +69,9 @@ func (c *productsClient) UpdatePayment(ctx context.Context, in *UpdatePaymentCom
 	return out, nil
 }
 
-func (c *productsClient) CancelPayment(ctx context.Context, in *CancelPaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productsClient) DeletePayment(ctx context.Context, in *DeletePaymentCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/CancelPayment", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.payment.Products/DeletePayment", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -99,9 +98,8 @@ type ProductsServer interface {
 	// UpdatePayment update an payment
 	// response.Data: `Payment`
 	UpdatePayment(context.Context, *UpdatePaymentCommand) (*base.Response, error)
-	// CancelPayment cancel an payment
-	// change the payment status to cancel if cancellable
-	CancelPayment(context.Context, *CancelPaymentCommand) (*base.Response, error)
+	// DeletePayment delete an payment
+	DeletePayment(context.Context, *DeletePaymentCommand) (*base.Response, error)
 	// FindPayment find payments by the conditions
 	// response.Data: `[]Payment`
 	FindPayment(context.Context, *PaymentQuery) (*base.PaginationResponse, error)
@@ -120,8 +118,8 @@ func (UnimplementedProductsServer) CreatePayment(context.Context, *CreatePayment
 func (UnimplementedProductsServer) UpdatePayment(context.Context, *UpdatePaymentCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdatePayment not implemented")
 }
-func (UnimplementedProductsServer) CancelPayment(context.Context, *CancelPaymentCommand) (*base.Response, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CancelPayment not implemented")
+func (UnimplementedProductsServer) DeletePayment(context.Context, *DeletePaymentCommand) (*base.Response, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeletePayment not implemented")
 }
 func (UnimplementedProductsServer) FindPayment(context.Context, *PaymentQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindPayment not implemented")
@@ -192,20 +190,20 @@ func _Products_UpdatePayment_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_CancelPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CancelPaymentCommand)
+func _Products_DeletePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeletePaymentCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).CancelPayment(ctx, in)
+		return srv.(ProductsServer).DeletePayment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.payment.Products/CancelPayment",
+		FullMethod: "/store.protobuf.payment.Products/DeletePayment",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).CancelPayment(ctx, req.(*CancelPaymentCommand))
+		return srv.(ProductsServer).DeletePayment(ctx, req.(*DeletePaymentCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -248,8 +246,8 @@ var Products_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Products_UpdatePayment_Handler,
 		},
 		{
-			MethodName: "CancelPayment",
-			Handler:    _Products_CancelPayment_Handler,
+			MethodName: "DeletePayment",
+			Handler:    _Products_DeletePayment_Handler,
 		},
 		{
 			MethodName: "FindPayment",

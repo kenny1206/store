@@ -27,9 +27,8 @@ type ProductsClient interface {
 	// UpdateOrder update an order
 	// response.Data: `Order`
 	UpdateOrder(ctx context.Context, in *UpdateOrderCommand, opts ...grpc.CallOption) (*base.Response, error)
-	// CancelOrder cancel an order
-	// change the order status to cancel if cancellable
-	CancelOrder(ctx context.Context, in *CancelOrderCommand, opts ...grpc.CallOption) (*base.Response, error)
+	// DeleteOrder delete an order
+	DeleteOrder(ctx context.Context, in *DeleteOrderCommand, opts ...grpc.CallOption) (*base.Response, error)
 	// FindOrder find orders by the conditions
 	// response.Data: `[]Order`
 	FindOrder(ctx context.Context, in *OrderQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
@@ -73,9 +72,9 @@ func (c *productsClient) UpdateOrder(ctx context.Context, in *UpdateOrderCommand
 	return out, nil
 }
 
-func (c *productsClient) CancelOrder(ctx context.Context, in *CancelOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productsClient) DeleteOrder(ctx context.Context, in *DeleteOrderCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/CancelOrder", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.order.Products/DeleteOrder", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -111,9 +110,8 @@ type ProductsServer interface {
 	// UpdateOrder update an order
 	// response.Data: `Order`
 	UpdateOrder(context.Context, *UpdateOrderCommand) (*base.Response, error)
-	// CancelOrder cancel an order
-	// change the order status to cancel if cancellable
-	CancelOrder(context.Context, *CancelOrderCommand) (*base.Response, error)
+	// DeleteOrder delete an order
+	DeleteOrder(context.Context, *DeleteOrderCommand) (*base.Response, error)
 	// FindOrder find orders by the conditions
 	// response.Data: `[]Order`
 	FindOrder(context.Context, *OrderQuery) (*base.PaginationResponse, error)
@@ -135,8 +133,8 @@ func (UnimplementedProductsServer) CreateOrder(context.Context, *CreateOrderComm
 func (UnimplementedProductsServer) UpdateOrder(context.Context, *UpdateOrderCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateOrder not implemented")
 }
-func (UnimplementedProductsServer) CancelOrder(context.Context, *CancelOrderCommand) (*base.Response, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CancelOrder not implemented")
+func (UnimplementedProductsServer) DeleteOrder(context.Context, *DeleteOrderCommand) (*base.Response, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteOrder not implemented")
 }
 func (UnimplementedProductsServer) FindOrder(context.Context, *OrderQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindOrder not implemented")
@@ -210,20 +208,20 @@ func _Products_UpdateOrder_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Products_CancelOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CancelOrderCommand)
+func _Products_DeleteOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteOrderCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ProductsServer).CancelOrder(ctx, in)
+		return srv.(ProductsServer).DeleteOrder(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.order.Products/CancelOrder",
+		FullMethod: "/store.protobuf.order.Products/DeleteOrder",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductsServer).CancelOrder(ctx, req.(*CancelOrderCommand))
+		return srv.(ProductsServer).DeleteOrder(ctx, req.(*DeleteOrderCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -284,8 +282,8 @@ var Products_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Products_UpdateOrder_Handler,
 		},
 		{
-			MethodName: "CancelOrder",
-			Handler:    _Products_CancelOrder_Handler,
+			MethodName: "DeleteOrder",
+			Handler:    _Products_DeleteOrder_Handler,
 		},
 		{
 			MethodName: "FindOrder",

@@ -27,9 +27,8 @@ type ShipmentServiceClient interface {
 	// UpdateShipment update an shipment
 	// response.Data: `Shipment`
 	UpdateShipment(ctx context.Context, in *UpdateShipmentCommand, opts ...grpc.CallOption) (*base.Response, error)
-	// CancelShipment cancel an shipment
-	// change the shipment status to cancel if cancellable
-	CancelShipment(ctx context.Context, in *CancelShipmentCommand, opts ...grpc.CallOption) (*base.Response, error)
+	// DeleteShipment delete an shipment
+	DeleteShipment(ctx context.Context, in *DeleteShipmentCommand, opts ...grpc.CallOption) (*base.Response, error)
 	// FindShipment find shipments by the conditions
 	// response.Data: `[]Shipment`
 	FindShipment(ctx context.Context, in *ShipmentQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
@@ -70,9 +69,9 @@ func (c *shipmentServiceClient) UpdateShipment(ctx context.Context, in *UpdateSh
 	return out, nil
 }
 
-func (c *shipmentServiceClient) CancelShipment(ctx context.Context, in *CancelShipmentCommand, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *shipmentServiceClient) DeleteShipment(ctx context.Context, in *DeleteShipmentCommand, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
-	err := c.cc.Invoke(ctx, "/store.protobuf.shipment.ShipmentService/CancelShipment", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/store.protobuf.shipment.ShipmentService/DeleteShipment", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -99,9 +98,8 @@ type ShipmentServiceServer interface {
 	// UpdateShipment update an shipment
 	// response.Data: `Shipment`
 	UpdateShipment(context.Context, *UpdateShipmentCommand) (*base.Response, error)
-	// CancelShipment cancel an shipment
-	// change the shipment status to cancel if cancellable
-	CancelShipment(context.Context, *CancelShipmentCommand) (*base.Response, error)
+	// DeleteShipment delete an shipment
+	DeleteShipment(context.Context, *DeleteShipmentCommand) (*base.Response, error)
 	// FindShipment find shipments by the conditions
 	// response.Data: `[]Shipment`
 	FindShipment(context.Context, *ShipmentQuery) (*base.PaginationResponse, error)
@@ -120,8 +118,8 @@ func (UnimplementedShipmentServiceServer) CreateShipment(context.Context, *Creat
 func (UnimplementedShipmentServiceServer) UpdateShipment(context.Context, *UpdateShipmentCommand) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateShipment not implemented")
 }
-func (UnimplementedShipmentServiceServer) CancelShipment(context.Context, *CancelShipmentCommand) (*base.Response, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CancelShipment not implemented")
+func (UnimplementedShipmentServiceServer) DeleteShipment(context.Context, *DeleteShipmentCommand) (*base.Response, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteShipment not implemented")
 }
 func (UnimplementedShipmentServiceServer) FindShipment(context.Context, *ShipmentQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindShipment not implemented")
@@ -192,20 +190,20 @@ func _ShipmentService_UpdateShipment_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ShipmentService_CancelShipment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CancelShipmentCommand)
+func _ShipmentService_DeleteShipment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteShipmentCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(ShipmentServiceServer).CancelShipment(ctx, in)
+		return srv.(ShipmentServiceServer).DeleteShipment(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/store.protobuf.shipment.ShipmentService/CancelShipment",
+		FullMethod: "/store.protobuf.shipment.ShipmentService/DeleteShipment",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ShipmentServiceServer).CancelShipment(ctx, req.(*CancelShipmentCommand))
+		return srv.(ShipmentServiceServer).DeleteShipment(ctx, req.(*DeleteShipmentCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -248,8 +246,8 @@ var ShipmentService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ShipmentService_UpdateShipment_Handler,
 		},
 		{
-			MethodName: "CancelShipment",
-			Handler:    _ShipmentService_CancelShipment_Handler,
+			MethodName: "DeleteShipment",
+			Handler:    _ShipmentService_DeleteShipment_Handler,
 		},
 		{
 			MethodName: "FindShipment",

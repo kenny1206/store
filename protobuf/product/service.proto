@@ -21,7 +21,7 @@ option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
     base_path: "/product"
 };
 
-service Products {
+service ProductService {
   rpc Ping (google.protobuf.Empty) returns (base.Response) {
     option (google.api.http) = {
         get: "/v1/ping"
@@ -50,7 +50,7 @@ service Products {
   // change the product status to delete if deletable
   rpc DeleteProduct (DeleteProductCommand) returns (base.Response) {
     option (google.api.http) = {
-        put: "/product"
+        delete: "/product"
     };
   }
 
