@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package store.protobuf.base;
+
+option go_package = "store/protobuf/base";
+
+import "google/protobuf/any.proto";
+import "protoc-gen-swagger/options/annotations.proto";
+
+// Response
+//
+// A Unified Simple Response
+message Response {
+  int32 code = 1;
+  string msg = 2;
+  google.protobuf.Any data = 3;
+}
+
+// PaginationRequest
+//
+// a template of pagination request
+message PaginationRequest {
+  int32 page = 1 [(.grpc.gateway.protoc_gen_swagger.options.openapiv2_field) = {
+            description: "Default 1"
+            minimum: 1
+        }];
+  int32 page_size = 2 [(.grpc.gateway.protoc_gen_swagger.options.openapiv2_field) = {
+            description: "Default 10"
+            maximum: 1000
+        }];
+}
+
+// PaginationResponse
+//
+// A Unified Response With Pagination
+message PaginationResponse {
+  int32 code = 1;
+  string msg = 2;
+  int32 total = 3;
+  repeated google.protobuf.Any data = 4;
+}

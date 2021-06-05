@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package store.protobuf.product;
+
+option go_package = "store/protobuf/product";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/any.proto";
+
+message Variant {
+  int64 id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  int64 product_id = 4;
+  string name = 5;
+  map<string, google.protobuf.Any> attributes = 6;
+  int32 stock = 7;
+}
+
+message VariantRequest {
+  int64 id = 1;
+  int64 quantity = 2;
+}
+
+message VariantQuery {
+  int64 product_id = 1;
+}

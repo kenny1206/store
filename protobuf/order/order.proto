@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package store.protobuf.order;
+
+option go_package = "store/protobuf/order";
+
+import "google/protobuf/timestamp.proto";
+import "product/variant.proto";
+
+// Order used to display
+message Order {
+  int64 id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  int64 user_id = 4;
+  string remark = 5;
+  float price = 6;
+  int64 address_id = 7;
+  int32 state = 8;
+  int32 payment_state = 9;
+  int32 shipment_state = 10;
+}
+
+message OrderItem {
+  reserved 4;
+  int64 id = 1;
+  google.protobuf.Timestamp created_at = 2;
+  google.protobuf.Timestamp updated_at = 3;
+  string remark = 5;
+  float price = 6;
+  int64 order_id = 7;
+  int64 product_id = 8;
+  int64 variant_id = 9;
+  int32 quantity = 10;
+  float uint_price = 11;
+}
+
+message CreateOrderCommand {
+  reserved 1;
+  int64 user_id = 2;
+  repeated product.VariantRequest items = 3;
+  int64 address_id = 4;
+  string remark = 5;
+}
+
+message UpdateOrderCommand {
+  int64 order_id = 1;
+  int64 user_id = 2;
+  repeated product.VariantRequest items = 3;
+  int64 address_id = 4;
+  string remark = 5;
+}
+
+message OrderQuery {
+  int32 page = 1;
+  int32 page_size = 2;
+  int64 id = 3;
+  string user_id = 4;
+  int64 product_id = 5;
+  google.protobuf.Timestamp began_at = 6;
+  google.protobuf.Timestamp ended_at = 7;
+}
+
+message OrderItemQuery {
+  int64 order_id = 1;
+}

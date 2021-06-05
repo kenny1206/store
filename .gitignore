@@ -1,0 +1,4 @@
+vendor/
+store
+config.toml
+config/debug

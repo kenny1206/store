@@ -1,0 +1,35 @@
+before_script:
+  - export COMMIT_HASH=$(git rev-parse --short HEAD)
+  - export COMMIT_TAG=$(git describe --tags --always)
+  - . ./deployment/env.sh
+  - go mod vendor
+
+after_script:
+  - git reset --hard
+
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  script:
+    - ./deployment/test.sh
+    - ./library/test.sh
+  except:
+    - tags
+
+build_dev:
+  stage: build
+  script:
+    - ./deployment/build.sh dev ${COMMIT_HASH}
+  only:
+    - develop
+
+deploy_dev:
+  stage: deploy
+  script:
+    - ansible -i /home/gitlab-runner/hosts dev -m shell -a "cd /opt/${APP_NAME} && ./run.sh ${COMMIT_HASH}"
+  only:
+    - develop
