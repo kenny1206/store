@@ -3,7 +3,6 @@ package web
 import (
 	"context"
 	"encoding/json"
-	"github.com/justinas/alice"
 	"net"
 	"net/http"
 	"store/library/app/web/transport"
@@ -43,7 +42,6 @@ func Exec(
 	grpcServerHandler func(s *grpc.Server),
 	l *log.Logger,
 	c config.App,
-	handlers ...alice.Constructor,
 ) error {
 	g := group.New()
 
@@ -66,11 +64,10 @@ func Exec(
 		}
 
 		mux := http.NewServeMux()
-		chain := alice.New(handlers...)
-		mux.Handle("/", chain.Then(gwMux))
+		mux.Handle("/", gwMux)
 
 		j := group.NewQuickJob(func() error {
-			l.Info("start http listener", zap.String("addr", c.HTTPAddress))
+			l.Info("start http listener", zap.String("service", c.Name), zap.String("addr", c.HTTPAddress))
 			return http.Serve(listener, mux)
 		}, func(err error) {
 			_ = listener.Close()
@@ -89,7 +86,7 @@ func Exec(
 		}
 
 		j := group.NewQuickJob(func() error {
-			l.Info("start grpc listener", zap.String("addr", c.GRPCAddress))
+			l.Info("start grpc listener", zap.String("service", c.Name), zap.String("addr", c.GRPCAddress))
 			gs := grpc.NewServer(grpc.UnaryInterceptor(grpc2.Interceptor))
 			grpcServerHandler(gs)
 			return gs.Serve(listener)

@@ -34,9 +34,9 @@ var (
 )
 
 var RootCmd = &cobra.Command{
-	Use:   "demo",
-	Short: "demo",
-	Long:  `demo`,
+	Use:   "root",
+	Short: "root",
+	Long:  `root`,
 	Run: func(cmd *cobra.Command, args []string) {
 		if isShowVersion {
 			color.HiYellow("Golang Env: %s %s/%s", runtime.Version(), runtime.GOOS, runtime.GOARCH)

@@ -20,7 +20,19 @@ services:
       dockerfile: Dockerfile
     ports:
       - 8080:8080
+  db:
+    image: mysql/mysql-server:8.0.20
+    env_file:
+      - mysql/.env
+    volumes:
+      - "mysql-data:/var/lib/mysql"
+      - ./mysql/my.cnf:/etc/my.cnf
+    ports:
+      - 3306:3306
 networks:
   default:
     name: store
     external: true
+
+volumes:
+  mysql-data:

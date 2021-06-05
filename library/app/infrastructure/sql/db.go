@@ -38,20 +38,25 @@ func NewDB(c Config) (*DB, error) {
 		}
 
 	}
+
+	if c.Verbose {
+		gc.Logger.LogMode(logger.Info)
+	}
+
 	d, err := gorm.Open(dia, gc)
 	if err != nil {
 		return nil, err
-	}
-	if c.Verbose {
-		gc.Logger.LogMode(logger.Info)
 	}
 
 	db, err := d.DB()
 	if err != nil {
 		return nil, err
 	}
-	if err = db.Ping(); err != nil {
-		return nil, err
+	if c.Validate {
+		err = db.Ping()
+		if err != nil {
+			return nil, err
+		}
 	}
 	db.SetConnMaxLifetime(10 * time.Minute)
 	db.SetMaxIdleConns(10)

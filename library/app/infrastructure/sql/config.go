@@ -7,6 +7,7 @@ type Config struct {
 	Password      string
 	Database      string
 	Verbose       bool
+	Validate      bool
 	SingularTable bool `mapstructure:"singular_table"`
 	AT_DSN        string
 }

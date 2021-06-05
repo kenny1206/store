@@ -1,4 +1,4 @@
-FROM golang:1.13.8 as builder
+FROM golang:1.16 as builder
 
 ARG DEPLOY_ENV
 ARG APP_NAME

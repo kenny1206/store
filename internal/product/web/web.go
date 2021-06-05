@@ -23,7 +23,7 @@ func (s *server) Run() error {
 		return product.RegisterProductServiceHandlerFromEndpoint(ctx, mux, endpoint, opts)
 	}, func(srv *grpc.Server) {
 		product.RegisterProductServiceServer(srv, s.gRPCServer)
-	}, s.l, s.c, nil)
+	}, s.l, s.c)
 }
 
 func newServiceOpts(repo repository.Repository, l *log.Logger) []service.OptionFunc {
