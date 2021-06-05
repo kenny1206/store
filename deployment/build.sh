@@ -2,6 +2,9 @@
 
 set -e
 
+cd "$(dirname "$0")" || exit
+. ./env.sh
+
 export DEPLOY_ENV=${1:-dev}
 export VERSION=${2:-latest}
 
@@ -12,4 +15,4 @@ go install \
     github.com/grpc-ecosystem/grpc-gateway/protoc-gen-swagger \
     github.com/golang/protobuf/protoc-gen-go
 
-docker-compose -f deployment/docker-compose.yml build --force-rm
+docker-compose -f docker-compose.yml build --force-rm

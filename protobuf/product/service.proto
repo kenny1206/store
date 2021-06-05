@@ -8,6 +8,7 @@ import "base/base.proto";
 import "protoc-gen-swagger/options/annotations.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "product/product.proto";
 
 option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
     info: {
@@ -20,10 +21,44 @@ option (.grpc.gateway.protoc_gen_swagger.options.openapiv2_swagger) = {
     base_path: "/product"
 };
 
-service ProductService {
+service Products {
   rpc Ping (google.protobuf.Empty) returns (base.Response) {
     option (google.api.http) = {
         get: "/v1/ping"
+    };
+  }
+
+  // CreateProduct create an product
+  // response.Data: `Product` , only id will be returned
+  rpc CreateProduct (CreateProductCommand) returns (base.Response) {
+    option (google.api.http) = {
+        post: "/product"
+        body: "*"
+    };
+  }
+
+  // UpdateProduct update an product
+  // response.Data: `Product`
+  rpc UpdateProduct (UpdateProductCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/product"
+        body: "*"
+    };
+  }
+
+  // DeleteProduct delete an product
+  // change the product status to delete if deletable
+  rpc DeleteProduct (DeleteProductCommand) returns (base.Response) {
+    option (google.api.http) = {
+        put: "/product"
+    };
+  }
+
+  // FindProduct find products by the conditions
+  // response.Data: `[]Product`
+  rpc FindProduct (ProductQuery) returns (base.PaginationResponse) {
+    option (google.api.http) = {
+        get: "/product"
     };
   }
 }

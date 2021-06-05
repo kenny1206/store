@@ -11,24 +11,16 @@ for service_name in "$@"; do
     "$service_name"/*.proto
 
   mkdir -p "../swagger/$service_name"
-  source_file="./$service_name/$service_name.swagger.json"
+  source_file="./$service_name/service.swagger.json"
   desc_file="../swagger/$service_name/swagger.json"
 
   DEPLOY_ENV=${DEPLOY_ENV:-dev}
 
-  if [ "${DEPLOY_ENV}" == "prod" ]; then
-    SCHEME="https"
-  elif [ "${DEPLOY_ENV}" == "release" ]; then
-    DEPLOY_ENV="test"
-    SCHEME="http"
-    PORT=":9080"
-  else
-    SCHEME="http"
-    PORT=":9080"
-  fi
+  SCHEME="http"
+  PORT=":9080"
 
   cat "${source_file}" |
-    jq --arg host "${DEPLOY_ENV}.localhost${PORT}" \
+    jq --arg host "${DEPLOY_ENV}.store.com${PORT}" \
       --arg scheme ${SCHEME} \
       '. + { "schemes": [$scheme] } + { "host": $host }' > "${desc_file}"
 

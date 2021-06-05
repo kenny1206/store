@@ -1,7 +1,9 @@
 #!/bin/sh
 
-. ./deployment/env.sh
+cd "$(dirname "$0")" || exit
 
-export VERSION=${1:-latest}
+. ./env.sh
 
-docker stack deploy -c deployment/docker-compose.yml --with-registry-auth ${APP_NAME}
+docker network create store || true
+
+docker-compose up -d

@@ -21,4 +21,4 @@ WORKDIR /opt/$APP_NAME/
 EXPOSE 5040
 EXPOSE 5050
 
-ENTRYPOINT ["./skeleton"]
+ENTRYPOINT ["./store"]
