@@ -12,14 +12,13 @@ require (
 	github.com/google/wire v0.5.0
 	github.com/grpc-ecosystem/grpc-gateway v1.16.0
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.4.0
-	github.com/justinas/alice v1.2.0
 	github.com/opentracing/opentracing-go v1.2.0
 	github.com/opentrx/mysql v1.0.0-rc2
 	github.com/pkg/errors v0.9.1
 	github.com/segmentio/kafka-go v0.4.16
 	github.com/spf13/cobra v1.1.3
 	github.com/spf13/viper v1.7.1
-	github.com/transaction-wg/seata-golang v1.0.0-rc2
+	github.com/transaction-wg/seata-golang v1.0.0-rc3.0.20210602011847-7c716494abb2
 	github.com/uber/jaeger-client-go v2.29.1+incompatible
 	github.com/uber/jaeger-lib v2.4.1+incompatible
 	go.uber.org/zap v1.17.0

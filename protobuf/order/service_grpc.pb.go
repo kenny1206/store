@@ -32,9 +32,6 @@ type OrderServiceClient interface {
 	// FindOrder find orders by the conditions
 	// response.Data: `[]Order`
 	FindOrder(ctx context.Context, in *OrderQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
-	// FindOrderItem find order items by order_id
-	// response.Data: `[]OrderItems`
-	FindOrderItem(ctx context.Context, in *OrderItemQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
 }
 
 type orderServiceClient struct {
@@ -90,15 +87,6 @@ func (c *orderServiceClient) FindOrder(ctx context.Context, in *OrderQuery, opts
 	return out, nil
 }
 
-func (c *orderServiceClient) FindOrderItem(ctx context.Context, in *OrderItemQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error) {
-	out := new(base.PaginationResponse)
-	err := c.cc.Invoke(ctx, "/store.protobuf.order.OrderService/FindOrderItem", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // OrderServiceServer is the server API for OrderService service.
 // All implementations should embed UnimplementedOrderServiceServer
 // for forward compatibility
@@ -115,9 +103,6 @@ type OrderServiceServer interface {
 	// FindOrder find orders by the conditions
 	// response.Data: `[]Order`
 	FindOrder(context.Context, *OrderQuery) (*base.PaginationResponse, error)
-	// FindOrderItem find order items by order_id
-	// response.Data: `[]OrderItems`
-	FindOrderItem(context.Context, *OrderItemQuery) (*base.PaginationResponse, error)
 }
 
 // UnimplementedOrderServiceServer should be embedded to have forward compatible implementations.
@@ -138,9 +123,6 @@ func (UnimplementedOrderServiceServer) DeleteOrder(context.Context, *DeleteOrder
 }
 func (UnimplementedOrderServiceServer) FindOrder(context.Context, *OrderQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindOrder not implemented")
-}
-func (UnimplementedOrderServiceServer) FindOrderItem(context.Context, *OrderItemQuery) (*base.PaginationResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FindOrderItem not implemented")
 }
 
 // UnsafeOrderServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -244,24 +226,6 @@ func _OrderService_FindOrder_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
-func _OrderService_FindOrderItem_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OrderItemQuery)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(OrderServiceServer).FindOrderItem(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/store.protobuf.order.OrderService/FindOrderItem",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(OrderServiceServer).FindOrderItem(ctx, req.(*OrderItemQuery))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // OrderService_ServiceDesc is the grpc.ServiceDesc for OrderService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -288,10 +252,6 @@ var OrderService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "FindOrder",
 			Handler:    _OrderService_FindOrder_Handler,
-		},
-		{
-			MethodName: "FindOrderItem",
-			Handler:    _OrderService_FindOrderItem_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

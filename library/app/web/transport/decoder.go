@@ -7,7 +7,7 @@ import (
 )
 
 // DecodeGRPCRequest covert dto to CQE
-// f is and object of response
+// t is and object of response
 func DecodeGRPCRequest(t interface{}) grpc.DecodeRequestFunc {
 	return func(_ context.Context, request interface{}) (interface{}, error) {
 		d := reflect.New(reflect.Indirect(reflect.ValueOf(t)).Type()).Interface()

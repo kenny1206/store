@@ -38,10 +38,6 @@ func (g gRPCServer) FindOrder(ctx context.Context, query *order.OrderQuery) (*ba
 	panic("implement me")
 }
 
-func (g gRPCServer) FindOrderItem(ctx context.Context, query *order.OrderItemQuery) (*base.PaginationResponse, error) {
-	panic("implement me")
-}
-
 func NewGRPCServer(endpoints *endpoint.Endpoints, l *log.Logger) order.OrderServiceServer {
 	options := []grpc.ServerOption{
 		grpc.ServerErrorHandler(transport.NewLogErrorHandler(l)),

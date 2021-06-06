@@ -186,38 +186,6 @@
         ]
       }
     },
-    "/v1/order-item": {
-      "get": {
-        "summary": "FindOrderItem find order items by order_id\nresponse.Data: `[]OrderItems`",
-        "operationId": "OrderService_FindOrderItem",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/basePaginationResponse"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/runtimeError"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "order_id",
-            "in": "query",
-            "required": false,
-            "type": "string",
-            "format": "int64"
-          }
-        ],
-        "tags": [
-          "OrderService"
-        ]
-      }
-    },
     "/v1/ping": {
       "get": {
         "operationId": "OrderService_Ping",

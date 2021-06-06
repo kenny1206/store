@@ -20,8 +20,8 @@ var UserFields = []Field{
 }
 
 var XIDField = Field{
-	ContextName: "XID",
-	FieldName:   "XID",
+	ContextName: "XIDField",
+	FieldName:   "XIDField",
 }
 
 func RequestFilter(fields ...Field) endpoint.Middleware {

@@ -562,53 +562,6 @@ func (x *OrderQuery) GetEndedAt() *timestamppb.Timestamp {
 	return nil
 }
 
-type OrderItemQuery struct {
-	state         protoimpl.MessageState
-	sizeCache     protoimpl.SizeCache
-	unknownFields protoimpl.UnknownFields
-
-	OrderId int64 `protobuf:"varint,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
-}
-
-func (x *OrderItemQuery) Reset() {
-	*x = OrderItemQuery{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_order_order_proto_msgTypes[6]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
-
-func (x *OrderItemQuery) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OrderItemQuery) ProtoMessage() {}
-
-func (x *OrderItemQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_order_order_proto_msgTypes[6]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OrderItemQuery.ProtoReflect.Descriptor instead.
-func (*OrderItemQuery) Descriptor() ([]byte, []int) {
-	return file_order_order_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *OrderItemQuery) GetOrderId() int64 {
-	if x != nil {
-		return x.OrderId
-	}
-	return 0
-}
-
 var File_order_order_proto protoreflect.FileDescriptor
 
 var file_order_order_proto_rawDesc = []byte{
@@ -712,12 +665,9 @@ var file_order_order_proto_rawDesc = []byte{
 	0x74, 0x12, 0x35, 0x0a, 0x08, 0x65, 0x6e, 0x64, 0x65, 0x64, 0x5f, 0x61, 0x74, 0x18, 0x07, 0x20,
 	0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f,
 	0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52,
-	0x07, 0x65, 0x6e, 0x64, 0x65, 0x64, 0x41, 0x74, 0x22, 0x2b, 0x0a, 0x0e, 0x4f, 0x72, 0x64, 0x65,
-	0x72, 0x49, 0x74, 0x65, 0x6d, 0x51, 0x75, 0x65, 0x72, 0x79, 0x12, 0x19, 0x0a, 0x08, 0x6f, 0x72,
-	0x64, 0x65, 0x72, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x07, 0x6f, 0x72,
-	0x64, 0x65, 0x72, 0x49, 0x64, 0x42, 0x16, 0x5a, 0x14, 0x73, 0x74, 0x6f, 0x72, 0x65, 0x2f, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2f, 0x6f, 0x72, 0x64, 0x65, 0x72, 0x62, 0x06, 0x70,
-	0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x07, 0x65, 0x6e, 0x64, 0x65, 0x64, 0x41, 0x74, 0x42, 0x16, 0x5a, 0x14, 0x73, 0x74, 0x6f, 0x72,
+	0x65, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2f, 0x6f, 0x72, 0x64, 0x65, 0x72,
+	0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -732,7 +682,7 @@ func file_order_order_proto_rawDescGZIP() []byte {
 	return file_order_order_proto_rawDescData
 }
 
-var file_order_order_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_order_order_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_order_order_proto_goTypes = []interface{}{
 	(*Order)(nil),                  // 0: store.protobuf.order.Order
 	(*OrderItem)(nil),              // 1: store.protobuf.order.OrderItem
@@ -740,23 +690,22 @@ var file_order_order_proto_goTypes = []interface{}{
 	(*UpdateOrderCommand)(nil),     // 3: store.protobuf.order.UpdateOrderCommand
 	(*DeleteOrderCommand)(nil),     // 4: store.protobuf.order.DeleteOrderCommand
 	(*OrderQuery)(nil),             // 5: store.protobuf.order.OrderQuery
-	(*OrderItemQuery)(nil),         // 6: store.protobuf.order.OrderItemQuery
-	nil,                            // 7: store.protobuf.order.Order.ExtrasEntry
-	(*timestamppb.Timestamp)(nil),  // 8: google.protobuf.Timestamp
-	(*product.VariantRequest)(nil), // 9: store.protobuf.product.VariantRequest
-	(*anypb.Any)(nil),              // 10: google.protobuf.Any
+	nil,                            // 6: store.protobuf.order.Order.ExtrasEntry
+	(*timestamppb.Timestamp)(nil),  // 7: google.protobuf.Timestamp
+	(*product.VariantRequest)(nil), // 8: store.protobuf.product.VariantRequest
+	(*anypb.Any)(nil),              // 9: google.protobuf.Any
 }
 var file_order_order_proto_depIdxs = []int32{
-	8,  // 0: store.protobuf.order.Order.created_at:type_name -> google.protobuf.Timestamp
-	8,  // 1: store.protobuf.order.Order.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 2: store.protobuf.order.Order.extras:type_name -> store.protobuf.order.Order.ExtrasEntry
-	8,  // 3: store.protobuf.order.OrderItem.created_at:type_name -> google.protobuf.Timestamp
-	8,  // 4: store.protobuf.order.OrderItem.updated_at:type_name -> google.protobuf.Timestamp
-	9,  // 5: store.protobuf.order.CreateOrderCommand.variants:type_name -> store.protobuf.product.VariantRequest
-	9,  // 6: store.protobuf.order.UpdateOrderCommand.variants:type_name -> store.protobuf.product.VariantRequest
-	8,  // 7: store.protobuf.order.OrderQuery.began_at:type_name -> google.protobuf.Timestamp
-	8,  // 8: store.protobuf.order.OrderQuery.ended_at:type_name -> google.protobuf.Timestamp
-	10, // 9: store.protobuf.order.Order.ExtrasEntry.value:type_name -> google.protobuf.Any
+	7,  // 0: store.protobuf.order.Order.created_at:type_name -> google.protobuf.Timestamp
+	7,  // 1: store.protobuf.order.Order.updated_at:type_name -> google.protobuf.Timestamp
+	6,  // 2: store.protobuf.order.Order.extras:type_name -> store.protobuf.order.Order.ExtrasEntry
+	7,  // 3: store.protobuf.order.OrderItem.created_at:type_name -> google.protobuf.Timestamp
+	7,  // 4: store.protobuf.order.OrderItem.updated_at:type_name -> google.protobuf.Timestamp
+	8,  // 5: store.protobuf.order.CreateOrderCommand.variants:type_name -> store.protobuf.product.VariantRequest
+	8,  // 6: store.protobuf.order.UpdateOrderCommand.variants:type_name -> store.protobuf.product.VariantRequest
+	7,  // 7: store.protobuf.order.OrderQuery.began_at:type_name -> google.protobuf.Timestamp
+	7,  // 8: store.protobuf.order.OrderQuery.ended_at:type_name -> google.protobuf.Timestamp
+	9,  // 9: store.protobuf.order.Order.ExtrasEntry.value:type_name -> google.protobuf.Any
 	10, // [10:10] is the sub-list for method output_type
 	10, // [10:10] is the sub-list for method input_type
 	10, // [10:10] is the sub-list for extension type_name
@@ -842,18 +791,6 @@ func file_order_order_proto_init() {
 				return nil
 			}
 		}
-		file_order_order_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*OrderItemQuery); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -861,7 +798,7 @@ func file_order_order_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_order_order_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

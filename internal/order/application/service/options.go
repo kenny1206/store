@@ -1,7 +1,7 @@
 package service
 
 import (
-	"store/internal/product/domain/repository"
+	"store/internal/order/domain/repository"
 	"store/library/log"
 )
 

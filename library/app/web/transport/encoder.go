@@ -22,7 +22,7 @@ func EncodeGRPCResponse(_ context.Context, response interface{}) (interface{}, e
 }
 
 // EncodeUnaryGRPCResponse covert unary data to *base.Response
-// the count of f must be 0 or 1, use ... here for optional
+// the count of t must be 0 or 1, use ... here for optional
 func EncodeUnaryGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 	return func(_ context.Context, response interface{}) (interface{}, error) {
 		if f, ok := response.(endpoint.Failer); ok && f.Failed() != nil {
@@ -43,7 +43,7 @@ func EncodeUnaryGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 }
 
 // EncodePaginationGRPCResponse covert data list to *base.PaginationResponse
-// the count of f must be 0 or 1, use ... here for optional
+// the count of t must be 0 or 1, use ... here for optional
 func EncodePaginationGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 	return func(_ context.Context, response interface{}) (interface{}, error) {
 		if f, ok := response.(endpoint.Failer); ok && f.Failed() != nil {
@@ -83,7 +83,6 @@ func EncodePaginationGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 		return paginationEncode(nil, resp.Total, pms), nil
 	}
 }
-
 
 func defaultResponse() *base.Response {
 	r := &dto.Default

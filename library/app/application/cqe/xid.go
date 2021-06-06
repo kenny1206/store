@@ -1,6 +1,5 @@
 package cqe
 
-type XID struct {
+type XIDField struct {
 	XID string `json:"xid"`
 }
-

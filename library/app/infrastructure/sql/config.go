@@ -9,5 +9,6 @@ type Config struct {
 	Verbose       bool
 	Validate      bool
 	SingularTable bool `mapstructure:"singular_table"`
-	AT_DSN        string
+	EnableTX      bool
+	TCConfigFile  string `json:"tc_config_file"`
 }

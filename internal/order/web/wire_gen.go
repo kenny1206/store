@@ -36,7 +36,8 @@ func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
 	if err != nil {
 		return nil, err
 	}
-	endpoints, err := endpoint.New(serviceService, l)
+	proxyService := service.NewProxy(serviceService)
+	endpoints, err := endpoint.New(proxyService, l)
 	if err != nil {
 		return nil, err
 	}

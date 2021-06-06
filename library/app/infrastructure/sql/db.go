@@ -2,6 +2,9 @@ package sql
 
 import (
 	"fmt"
+	"github.com/opentrx/mysql"
+	"github.com/transaction-wg/seata-golang/pkg/client"
+	"github.com/transaction-wg/seata-golang/pkg/client/config"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 	"gorm.io/gorm/schema"
@@ -16,8 +19,15 @@ func NewDB(c Config) (*DB, error) {
 	var dia gorm.Dialector
 	var err error
 
-	if c.AT_DSN != "" {
-		dsn := c.AT_DSN
+	if c.EnableTX {
+		// init tc
+		if err = config.InitConf(c.TCConfigFile); err != nil {
+			return nil, err
+		}
+		client.NewRpcClient()
+		mysql.InitDataResourceManager()
+		dsn := config.GetATConfig().DSN
+		mysql.RegisterResource(dsn)
 		dia = dialector.Open(dsn)
 	} else {
 		dsn := fmt.Sprintf(
@@ -36,7 +46,6 @@ func NewDB(c Config) (*DB, error) {
 		gc.NamingStrategy = schema.NamingStrategy{
 			SingularTable: c.SingularTable,
 		}
-
 	}
 
 	if c.Verbose {

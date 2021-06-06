@@ -23,7 +23,8 @@ func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
 		wire.Bind(new(repository.Repository), new(*repository2.Repository)),
 		newServiceOpts,
 		service.New,
-		wire.Bind(new(endpoint.Service), new(*service.Service)),
+		service.NewProxy,
+		wire.Bind(new(endpoint.Service), new(*service.ProxyService)),
 		endpoint.New,
 		transport.NewGRPCServer,
 		wire.Struct(new(server), "*")))

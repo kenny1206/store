@@ -2,18 +2,26 @@ package service
 
 import (
 	"context"
+	"github.com/opentrx/mysql"
+	context2 "github.com/transaction-wg/seata-golang/pkg/client/context"
 	"go.uber.org/zap"
+	"google.golang.org/grpc/metadata"
+	"net/http"
 	"store/internal/order/application/cqe"
 	"store/internal/order/domain/entity"
-	"store/internal/product/domain/repository"
-	"store/internal/product/domain/service"
+	"store/internal/order/domain/repository"
+	"store/internal/order/domain/service"
+	"store/library/app/application/dto"
+	"store/library/app/domain/primitive"
 	"store/library/log"
+	"store/protobuf/product"
 )
 
 type Service struct {
 	l    *log.Logger
 	repo repository.Repository
 	ds   *service.Service
+	ps   product.ProductServiceClient
 }
 
 func New(opts ...OptionFunc) (*Service, error) {
@@ -36,8 +44,40 @@ func New(opts ...OptionFunc) (*Service, error) {
 	return s, nil
 }
 
-func (s *Service) CreateOrder(ctx context.Context, cmd *cqe.CreateOrderCommand) (*entity.Order, error) {
-	s.l.Debug("created order", zap.Any("variants", cmd.Variants))
-	order := &entity.Order{}
-	return order, nil
+func (s *Service) TXCreateOrder(ctx context.Context, cmd *cqe.CreateOrderCommand) (*entity.Order, error) {
+	rc, ok := ctx.(context2.RootContext)
+	outCtx := ctx
+	var fields []zap.Field
+	if ok {
+		// used for local branch
+		ctx = context.WithValue(ctx, mysql.XID, rc.GetXID())
+		// used for remote branch
+		outCtx = metadata.AppendToOutgoingContext(ctx, mysql.XID, rc.GetXID())
+		// add xid to log fields for tracing
+		fields = append(fields, zap.String("xid", cmd.XID))
+	}
+	fields = append(fields, zap.Any("variants", cmd.Variants))
+	s.l.Debug("created order", fields...)
+
+	// todo, do rpc with outCtx
+	_ = outCtx
+	var pvs []*product.VariantRequest
+
+	if err := dto.JsonConverter(cmd.Variants, &pvs); err != nil {
+		return nil, err
+	}
+	resp, err := s.ps.AllocateInventory(outCtx, &product.VariantsRequest{Variants: pvs})
+	if err != nil {
+		return nil, err
+	}
+	if resp.Code != http.StatusOK {
+		return nil, primitive.NewOutgoingError(resp.Code, resp.Msg)
+	}
+	o := &entity.Order{}
+	var ovs []*entity.Variant
+	if err = dto.JsonConverter(cmd.Variants, ovs); err != nil {
+		return nil, err
+	}
+	o, err = s.ds.SaveOrder(ctx, o, ovs)
+	return o, err
 }

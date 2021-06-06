@@ -6,8 +6,8 @@ import (
 	"github.com/golang/mock/gomock"
 	"github.com/segmentio/kafka-go"
 	"reflect"
-	"store/library/log"
 	"store/library/app/infrastructure/kafka/mock_kafka"
+	"store/library/log"
 	"testing"
 	"time"
 )

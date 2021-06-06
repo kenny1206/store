@@ -9,5 +9,5 @@ type Variant struct {
 
 type CreateOrderCommand struct {
 	Variants []*Variant `json:"variants"`
-	cqe.XID
+	cqe.XIDField
 }

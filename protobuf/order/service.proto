@@ -60,12 +60,4 @@ service OrderService {
         get: "/v1/order"
     };
   }
-
-  // FindOrderItem find order items by order_id
-  // response.Data: `[]OrderItems`
-  rpc FindOrderItem (OrderItemQuery) returns (base.PaginationResponse) {
-    option (google.api.http) = {
-        get: "/v1/order-item"
-    };
-  }
 }

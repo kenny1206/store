@@ -16,7 +16,7 @@ import (
 func TestEncodePaginationResponse(t *testing.T) {
 	type args struct {
 		r interface{}
-		f func(v interface{}) (proto.Message, error)
+		t proto.Message
 	}
 
 	r := &base.PaginationRequest{
@@ -75,11 +75,7 @@ func TestEncodePaginationResponse(t *testing.T) {
 						},
 					},
 				},
-				f: func(v interface{}) (proto.Message, error) {
-					var d base.PaginationRequest
-					err := JsonCoder(v, &d)
-					return &d, err
-				},
+				t: &base.PaginationRequest{},
 			},
 			want: &base.PaginationResponse{
 				Code:  http.StatusOK,
@@ -88,27 +84,10 @@ func TestEncodePaginationResponse(t *testing.T) {
 				Data:  data,
 			},
 		},
-		{
-			name: "error_function",
-			args: args{
-				r: cqe.Pagination{
-					PageSize: 10,
-					Page:     1,
-				},
-				f: func(v interface{}) (proto.Message, error) {
-					return nil, primitive.ErrServerError
-				},
-			},
-			want: &base.PaginationResponse{
-				Code: http.StatusInternalServerError,
-				Msg:  primitive.ErrServerError.Error(),
-				Data: nil,
-			},
-		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := EncodePaginationGRPCResponse(tt.args.f)(context.TODO(), tt.args.r)
+			got, err := EncodePaginationGRPCResponse(tt.args.t)(context.TODO(), tt.args.r)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("EncodePaginationResponse() error = %v, wantErr %v", err, tt.wantErr)
 				return
@@ -162,7 +141,7 @@ func TestEncodeGRPCResponse(t *testing.T) {
 func TestEncodeUnaryGRPCResponse(t *testing.T) {
 	type args struct {
 		r interface{}
-		f func(v interface{}) (proto.Message, error)
+		t proto.Message
 	}
 
 	r := &base.PaginationRequest{
@@ -213,11 +192,7 @@ func TestEncodeUnaryGRPCResponse(t *testing.T) {
 					PageSize: 10,
 					Page:     1,
 				},
-				f: func(v interface{}) (proto.Message, error) {
-					var d base.PaginationRequest
-					err := JsonCoder(v, &d)
-					return &d, err
-				},
+				t: &base.PaginationRequest{},
 			},
 			want: &base.Response{
 				Code: http.StatusOK,
@@ -225,28 +200,10 @@ func TestEncodeUnaryGRPCResponse(t *testing.T) {
 				Data: a,
 			},
 		},
-		{
-			name: "error_function",
-			args: args{
-				r: cqe.Pagination{
-					PageSize: 10,
-					Page:     1,
-				},
-				f: func(v interface{}) (proto.Message, error) {
-					err := JsonCoder(v, dto.Pagination{})
-					return nil, err
-				},
-			},
-			want: &base.Response{
-				Code: http.StatusBadRequest,
-				Msg:  "json: Unmarshal(non-pointer model.Pagination)",
-				Data: nil,
-			},
-		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := EncodeUnaryGRPCResponse(tt.args.f)(context.TODO(), tt.args.r)
+			got, err := EncodeUnaryGRPCResponse(tt.args.t)(context.TODO(), tt.args.r)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("EncodeUnaryGRPCResponse() error = %v, wantErr %v", err, tt.wantErr)
 				return
