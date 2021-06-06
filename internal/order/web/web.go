@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/grpc-ecosystem/grpc-gateway/runtime"
 	"google.golang.org/grpc"
+	config2 "store/config"
 	"store/internal/order/application/service"
 	"store/internal/order/domain/repository"
 	"store/library/app/web"
@@ -16,6 +17,10 @@ type server struct {
 	c          config.App
 	l          *log.Logger
 	gRPCServer order.OrderServiceServer
+}
+
+func New(c *config2.Config, l *log.Logger) (*server, error) {
+	return NewServer(c.App, c.DB, l)
 }
 
 func (s *server) Run() error {

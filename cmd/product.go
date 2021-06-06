@@ -17,7 +17,7 @@ var product = &cobra.Command{
 			Cfg.DB.Verbose = verbose
 		}
 
-		server, err := web.NewServer(Cfg.App, Cfg.DB, Logger)
+		server, err := web.New(Cfg, Logger)
 		if err != nil {
 			Logger.Panic("failed to create server", zap.Error(err))
 		}
