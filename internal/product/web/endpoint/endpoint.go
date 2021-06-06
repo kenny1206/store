@@ -19,6 +19,6 @@ func New(s Service, l *log.Logger) (*Endpoints, error) {
 		return nil, s.AllocateInventory(ctx, req)
 	})
 	w := e.InitWrappers()
-	w.WrapAll(endpoint2.LoggingMiddleware(l), endpoint2.RequestFilter(endpoint2.XIDField))
+	w.WrapAll(endpoint2.LoggingMiddleware(l), endpoint2.RequestFilter(endpoint2.XIDField), endpoint2.Recovery(l))
 	return e, nil
 }

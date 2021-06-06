@@ -23,6 +23,9 @@ func (g gRPCServer) Ping(ctx context.Context, empty *emptypb.Empty) (*base.Respo
 
 func (g gRPCServer) CreateOrder(ctx context.Context, command *order.CreateOrderCommand) (*base.Response, error) {
 	_, resp, err := g.CreateOrderHandler.ServeGRPC(ctx, command)
+	if err != nil {
+		return transport2.ErrorResponse(err), nil
+	}
 	return resp.(*base.Response), err
 }
 

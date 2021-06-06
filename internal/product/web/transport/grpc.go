@@ -19,7 +19,10 @@ type gRPCServer struct {
 
 func (g *gRPCServer) AllocateInventory(ctx context.Context, command *product.InventoriesRequest) (*base.Response, error) {
 	_, resp, err := g.AllocateInventoryHandler.ServeGRPC(ctx, command)
-	return resp.(*base.Response), err
+	if err != nil {
+		return transport2.ErrorResponse(err), nil
+	}
+	return resp.(*base.Response), nil
 }
 
 func (g *gRPCServer) CreateProduct(ctx context.Context, command *product.CreateProductCommand) (*base.Response, error) {

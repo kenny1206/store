@@ -21,7 +21,7 @@ func NewDB(c Config) (*DB, error) {
 
 	if c.EnableTX {
 		// init tc
-		if err = config.InitConf(c.TCConfigFile); err != nil {
+		if err = config.InitConf(c.TXConfigFile); err != nil {
 			return nil, err
 		}
 		client.NewRpcClient()

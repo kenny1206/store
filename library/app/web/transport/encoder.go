@@ -35,7 +35,7 @@ func EncodeUnaryGRPCResponse(t proto.Message) grpc.EncodeResponseFunc {
 
 		d, ok := reflect.New(reflect.Indirect(reflect.ValueOf(t)).Type()).Interface().(proto.Message)
 		if !ok {
-			return errorPaginationResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid type")), nil
+			return ErrorResponse(primitive.NewOutgoingError(http.StatusInternalServerError, "invalid type")), nil
 		}
 		err := JsonCoder(response, d)
 		return resultEncode(err, d), nil

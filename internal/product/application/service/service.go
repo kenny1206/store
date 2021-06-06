@@ -4,6 +4,7 @@ import (
 	"context"
 	"github.com/opentrx/mysql"
 	"go.uber.org/zap"
+	"store/internal/order/domain/primitive"
 	"store/internal/product/application/cqe"
 	"store/internal/product/domain/entity"
 	"store/internal/product/domain/repository"
@@ -44,19 +45,20 @@ func (s *Service) AllocateInventory(ctx context.Context, cmd *cqe.AllocateInvent
 		ctx = context.WithValue(ctx, mysql.XID, cmd.XID)
 		fields = append(fields, zap.String("xid", cmd.XID))
 	}
-	fields = append(fields, zap.Any("variants", cmd.Variants))
+	fields = append(fields, zap.Any("variants", cmd.Inventories))
 	s.l.Debug("allocate inventory", fields...)
 
-	var vs = make([]*entity.Variant, len(cmd.Variants))
-	if err := dto.JsonConverter(cmd.Variants, vs); err != nil {
+	var ivs = make([]*primitive.Inventory, len(cmd.Inventories))
+	if err := dto.JsonConverter(cmd.Inventories, &ivs); err != nil {
 		return err
 	}
+	vs := entity.VariantsFromInventories(ivs)
 	vs, err := s.repo.FindVariants(ctx, vs)
 	if err != nil {
 		return err
 	}
 	for i, v := range vs {
-		if err = v.Allocate(cmd.Variants[i].Quantity); err != nil {
+		if err = v.Allocate(cmd.Inventories[i].Quantity); err != nil {
 			return err
 		}
 	}

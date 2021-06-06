@@ -289,7 +289,7 @@
     "productInventoryRequest": {
       "type": "object",
       "properties": {
-        "id": {
+        "variant_id": {
           "type": "string",
           "format": "int64"
         },

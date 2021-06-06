@@ -76,7 +76,7 @@ func (s *Service) TXCreateOrder(ctx context.Context, cmd *cqe.CreateOrderCommand
 	}
 	o := &entity.Order{}
 	var ovs []*primitive2.Inventory
-	if err = dto.JsonConverter(cmd.Inventories, ovs); err != nil {
+	if err = dto.JsonConverter(cmd.Inventories, &ovs); err != nil {
 		return nil, err
 	}
 	o, err = s.ds.SaveOrder(ctx, o, ovs)

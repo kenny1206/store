@@ -558,16 +558,16 @@ var file_product_product_proto_goTypes = []interface{}{
 	(*ProductQuery)(nil),          // 4: store.protobuf.product.ProductQuery
 	nil,                           // 5: store.protobuf.product.Product.AttributesEntry
 	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
-	(*Variant)(nil),               // 7: store.protobuf.product.Inventories
+	(*Variant)(nil),               // 7: store.protobuf.product.Variant
 	(*anypb.Any)(nil),             // 8: google.protobuf.Any
 }
 var file_product_product_proto_depIdxs = []int32{
 	6, // 0: store.protobuf.product.Product.created_at:type_name -> google.protobuf.Timestamp
 	6, // 1: store.protobuf.product.Product.updated_at:type_name -> google.protobuf.Timestamp
 	5, // 2: store.protobuf.product.Product.attributes:type_name -> store.protobuf.product.Product.AttributesEntry
-	7, // 3: store.protobuf.product.Product.variants:type_name -> store.protobuf.product.Inventories
-	7, // 4: store.protobuf.product.CreateProductCommand.variants:type_name -> store.protobuf.product.Inventories
-	7, // 5: store.protobuf.product.UpdateProductCommand.variants:type_name -> store.protobuf.product.Inventories
+	7, // 3: store.protobuf.product.Product.variants:type_name -> store.protobuf.product.Variant
+	7, // 4: store.protobuf.product.CreateProductCommand.variants:type_name -> store.protobuf.product.Variant
+	7, // 5: store.protobuf.product.UpdateProductCommand.variants:type_name -> store.protobuf.product.Variant
 	8, // 6: store.protobuf.product.Product.AttributesEntry.value:type_name -> google.protobuf.Any
 	7, // [7:7] is the sub-list for method output_type
 	7, // [7:7] is the sub-list for method input_type

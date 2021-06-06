@@ -19,12 +19,11 @@ message Variant {
 
 
 message InventoryRequest {
-  int64 id = 1;
+  int64 variant_id = 1;
   int64 quantity = 2;
 }
 
 message Inventory {
-  int64 id = 1;
   google.protobuf.Timestamp created_at = 2;
   google.protobuf.Timestamp updated_at = 3;
   int64 variant_id = 4;

@@ -14,7 +14,7 @@ ARG DEPLOY_ENV
 ARG APP_NAME
 
 COPY --from=builder /opt/$APP_NAME/$APP_NAME /opt/$APP_NAME/
-COPY --from=builder /opt/$APP_NAME/config/${DEPLOY_ENV}/*.toml /opt/$APP_NAME/
+COPY --from=builder /opt/$APP_NAME/config/${DEPLOY_ENV}/* /opt/$APP_NAME/
 
 WORKDIR /opt/$APP_NAME/
 
