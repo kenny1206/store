@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"store/internal/order/domain/entity"
+	"store/internal/order/domain/primitive"
 	"store/internal/order/domain/repository"
 	"store/library/log"
 )
@@ -22,17 +23,17 @@ func New(opts ...OptionFunc) (*Service, error) {
 	return s, nil
 }
 
-func (s *Service) SaveOrder(ctx context.Context, o *entity.Order, variants []*entity.Variant) (*entity.Order, error) {
+func (s *Service) SaveOrder(ctx context.Context, o *entity.Order, inventories []*primitive.Inventory) (*entity.Order, error) {
 	o, err := s.repo.SaveOrder(ctx, o)
 	if err != nil {
 		return nil, err
 	}
-	var items = make([]*entity.OrderItem, len(variants))
-	for i, v := range variants {
+	var items = make([]*entity.OrderItem, len(inventories))
+	for i, v := range inventories {
 		oi := &entity.OrderItem{
-			ID:      0,
-			OrderID: o.ID,
-			Variant: v,
+			ID:          0,
+			OrderID:     o.ID,
+			Inventories: v,
 		}
 		items[i] = oi
 	}

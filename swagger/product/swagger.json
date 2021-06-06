@@ -39,7 +39,7 @@
             "in": "body",
             "required": true,
             "schema": {
-              "$ref": "#/definitions/productVariantsRequest"
+              "$ref": "#/definitions/productInventoriesRequest"
             }
           }
         ],
@@ -291,6 +291,30 @@
         }
       }
     },
+    "productInventoriesRequest": {
+      "type": "object",
+      "properties": {
+        "inventories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/productInventoryRequest"
+          }
+        }
+      }
+    },
+    "productInventoryRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "int64"
+        },
+        "quantity": {
+          "type": "string",
+          "format": "int64"
+        }
+      }
+    },
     "productUpdateProductCommand": {
       "type": "object",
       "properties": {
@@ -344,30 +368,6 @@
         "stock": {
           "type": "integer",
           "format": "int32"
-        }
-      }
-    },
-    "productVariantRequest": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "int64"
-        },
-        "quantity": {
-          "type": "string",
-          "format": "int64"
-        }
-      }
-    },
-    "productVariantsRequest": {
-      "type": "object",
-      "properties": {
-        "variants": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/productVariantRequest"
-          }
         }
       }
     },

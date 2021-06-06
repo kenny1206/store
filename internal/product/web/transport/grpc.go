@@ -17,7 +17,7 @@ type gRPCServer struct {
 	AllocateInventoryHandler grpc.Handler
 }
 
-func (g *gRPCServer) AllocateInventory(ctx context.Context, command *product.VariantsRequest) (*base.Response, error) {
+func (g *gRPCServer) AllocateInventory(ctx context.Context, command *product.InventoriesRequest) (*base.Response, error) {
 	_, resp, err := g.AllocateInventoryHandler.ServeGRPC(ctx, command)
 	return resp.(*base.Response), err
 }

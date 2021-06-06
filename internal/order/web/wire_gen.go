@@ -18,7 +18,7 @@ import (
 
 // Injectors from wire.go:
 
-func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
+func NewServer(c config.App, sc sql.Config, l *log.Logger, svr config.Server) (*server, error) {
 	db, err := sql.NewDB(sc)
 	if err != nil {
 		return nil, err
@@ -31,7 +31,11 @@ func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
 	if err != nil {
 		return nil, err
 	}
-	v := newServiceOpts(repositoryRepository, l)
+	productServiceClient, err := newProductService(svr)
+	if err != nil {
+		return nil, err
+	}
+	v := newServiceOpts(repositoryRepository, l, productServiceClient)
 	serviceService, err := service.New(v...)
 	if err != nil {
 		return nil, err

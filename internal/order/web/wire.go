@@ -5,7 +5,6 @@ package web
 import (
 	"github.com/google/wire"
 	"store/internal/order/application/service"
-	"store/internal/order/domain/repository"
 	"store/internal/order/infrastructure/dao"
 	repository2 "store/internal/order/infrastructure/repository"
 	"store/internal/order/web/endpoint"
@@ -15,12 +14,13 @@ import (
 	"store/library/log"
 )
 
-func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
+func NewServer(c config.App, sc sql.Config, l *log.Logger, svr config.Server) (*server, error) {
 	panic(wire.Build(
 		sql.NewDB,
 		dao.New,
 		repository2.New,
-		wire.Bind(new(repository.Repository), new(*repository2.Repository)),
+		//wire.Bind(new(repository.Repository), new(*repository2.Repository)),
+		newProductService,
 		newServiceOpts,
 		service.New,
 		service.NewProxy,

@@ -193,7 +193,7 @@ func local_request_ProductService_FindProduct_0(ctx context.Context, marshaler r
 }
 
 func request_ProductService_AllocateInventory_0(ctx context.Context, marshaler runtime.Marshaler, client ProductServiceClient, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq VariantsRequest
+	var protoReq InventoriesRequest
 	var metadata runtime.ServerMetadata
 
 	newReader, berr := utilities.IOReaderFactory(req.Body)
@@ -210,7 +210,7 @@ func request_ProductService_AllocateInventory_0(ctx context.Context, marshaler r
 }
 
 func local_request_ProductService_AllocateInventory_0(ctx context.Context, marshaler runtime.Marshaler, server ProductServiceServer, req *http.Request, pathParams map[string]string) (proto.Message, runtime.ServerMetadata, error) {
-	var protoReq VariantsRequest
+	var protoReq InventoriesRequest
 	var metadata runtime.ServerMetadata
 
 	newReader, berr := utilities.IOReaderFactory(req.Body)

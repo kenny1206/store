@@ -64,7 +64,7 @@ service ProductService {
   }
 
   // AllocateInventory deduct the stock of variants
-  rpc AllocateInventory (VariantsRequest) returns (base.Response) {
+  rpc AllocateInventory (InventoriesRequest) returns (base.Response) {
     option (google.api.http) = {
         post: "/v1/allocate-inventory"
         body: "*"

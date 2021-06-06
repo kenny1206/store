@@ -34,7 +34,7 @@ type ProductServiceClient interface {
 	// response.Data: `[]Product`
 	FindProduct(ctx context.Context, in *ProductQuery, opts ...grpc.CallOption) (*base.PaginationResponse, error)
 	// AllocateInventory deduct the stock of variants
-	AllocateInventory(ctx context.Context, in *VariantsRequest, opts ...grpc.CallOption) (*base.Response, error)
+	AllocateInventory(ctx context.Context, in *InventoriesRequest, opts ...grpc.CallOption) (*base.Response, error)
 }
 
 type productServiceClient struct {
@@ -90,7 +90,7 @@ func (c *productServiceClient) FindProduct(ctx context.Context, in *ProductQuery
 	return out, nil
 }
 
-func (c *productServiceClient) AllocateInventory(ctx context.Context, in *VariantsRequest, opts ...grpc.CallOption) (*base.Response, error) {
+func (c *productServiceClient) AllocateInventory(ctx context.Context, in *InventoriesRequest, opts ...grpc.CallOption) (*base.Response, error) {
 	out := new(base.Response)
 	err := c.cc.Invoke(ctx, "/store.protobuf.product.ProductService/AllocateInventory", in, out, opts...)
 	if err != nil {
@@ -117,7 +117,7 @@ type ProductServiceServer interface {
 	// response.Data: `[]Product`
 	FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error)
 	// AllocateInventory deduct the stock of variants
-	AllocateInventory(context.Context, *VariantsRequest) (*base.Response, error)
+	AllocateInventory(context.Context, *InventoriesRequest) (*base.Response, error)
 }
 
 // UnimplementedProductServiceServer should be embedded to have forward compatible implementations.
@@ -139,7 +139,7 @@ func (UnimplementedProductServiceServer) DeleteProduct(context.Context, *DeleteP
 func (UnimplementedProductServiceServer) FindProduct(context.Context, *ProductQuery) (*base.PaginationResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method FindProduct not implemented")
 }
-func (UnimplementedProductServiceServer) AllocateInventory(context.Context, *VariantsRequest) (*base.Response, error) {
+func (UnimplementedProductServiceServer) AllocateInventory(context.Context, *InventoriesRequest) (*base.Response, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AllocateInventory not implemented")
 }
 
@@ -245,7 +245,7 @@ func _ProductService_FindProduct_Handler(srv interface{}, ctx context.Context, d
 }
 
 func _ProductService_AllocateInventory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(VariantsRequest)
+	in := new(InventoriesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -257,7 +257,7 @@ func _ProductService_AllocateInventory_Handler(srv interface{}, ctx context.Cont
 		FullMethod: "/store.protobuf.product.ProductService/AllocateInventory",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(ProductServiceServer).AllocateInventory(ctx, req.(*VariantsRequest))
+		return srv.(ProductServiceServer).AllocateInventory(ctx, req.(*InventoriesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

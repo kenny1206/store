@@ -11,7 +11,7 @@ type Order struct {
 }
 
 type OrderItem struct {
-	ID      uint    `json:"id"`
-	OrderID uint    `json:"order_id"`
-	Variant *Variant `json:"variant"`
+	ID          uint                 `json:"id"`
+	OrderID     uint                 `json:"order_id"`
+	Inventories *primitive.Inventory `json:"inventories"`
 }

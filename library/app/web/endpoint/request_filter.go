@@ -16,7 +16,7 @@ type Field struct {
 }
 
 var UserFields = []Field{
-	{"X-USER-ID", "UserID", true},
+	{"X-USER-VariantID", "UserID", true},
 }
 
 var XIDField = Field{

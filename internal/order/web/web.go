@@ -11,6 +11,7 @@ import (
 	"store/library/config"
 	"store/library/log"
 	"store/protobuf/order"
+	"store/protobuf/product"
 )
 
 type server struct {
@@ -20,7 +21,7 @@ type server struct {
 }
 
 func New(c *config2.Config, l *log.Logger) (*server, error) {
-	return NewServer(c.App, c.DB, l)
+	return NewServer(c.App, c.DB, l, c.ProductService)
 }
 
 func (s *server) Run() error {
@@ -31,8 +32,17 @@ func (s *server) Run() error {
 	}, s.l, s.c)
 }
 
-func newServiceOpts(repo repository.Repository, l *log.Logger) []service.OptionFunc {
+func newServiceOpts(repo repository.Repository, l *log.Logger, svc product.ProductServiceClient) []service.OptionFunc {
 	return []service.OptionFunc{
-		service.WithRepository(repo), service.WithLogger(l),
+		service.WithRepository(repo), service.WithLogger(l), service.WithProductService(svc),
 	}
+}
+
+func newProductService(svr config.Server) (product.ProductServiceClient, error) {
+	con, err := grpc.Dial(svr.Address, grpc.WithInsecure())
+	if err != nil {
+		return nil, err
+	}
+	cli := product.NewProductServiceClient(con)
+	return cli, nil
 }

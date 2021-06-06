@@ -7,6 +7,7 @@ import (
 
 // Config top-level configuration
 type Config struct {
-	config.Config `mapstructure:",squash"`
-	DB            sql.Config
+	config.Config  `mapstructure:",squash"`
+	DB             sql.Config
+	ProductService config.Server
 }

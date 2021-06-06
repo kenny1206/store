@@ -63,7 +63,7 @@ func (x *Variant) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Variant.ProtoReflect.Descriptor instead.
+// Deprecated: Use Inventories.ProtoReflect.Descriptor instead.
 func (*Variant) Descriptor() ([]byte, []int) {
 	return file_product_variant_proto_rawDescGZIP(), []int{0}
 }
@@ -117,7 +117,7 @@ func (x *Variant) GetStock() int32 {
 	return 0
 }
 
-type VariantRequest struct {
+type InventoryRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
@@ -126,8 +126,8 @@ type VariantRequest struct {
 	Quantity int64 `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
 }
 
-func (x *VariantRequest) Reset() {
-	*x = VariantRequest{}
+func (x *InventoryRequest) Reset() {
+	*x = InventoryRequest{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_product_variant_proto_msgTypes[1]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -135,13 +135,13 @@ func (x *VariantRequest) Reset() {
 	}
 }
 
-func (x *VariantRequest) String() string {
+func (x *InventoryRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*VariantRequest) ProtoMessage() {}
+func (*InventoryRequest) ProtoMessage() {}
 
-func (x *VariantRequest) ProtoReflect() protoreflect.Message {
+func (x *InventoryRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_product_variant_proto_msgTypes[1]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -153,35 +153,39 @@ func (x *VariantRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use VariantRequest.ProtoReflect.Descriptor instead.
-func (*VariantRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use InventoryRequest.ProtoReflect.Descriptor instead.
+func (*InventoryRequest) Descriptor() ([]byte, []int) {
 	return file_product_variant_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *VariantRequest) GetId() int64 {
+func (x *InventoryRequest) GetId() int64 {
 	if x != nil {
 		return x.Id
 	}
 	return 0
 }
 
-func (x *VariantRequest) GetQuantity() int64 {
+func (x *InventoryRequest) GetQuantity() int64 {
 	if x != nil {
 		return x.Quantity
 	}
 	return 0
 }
 
-type VariantsRequest struct {
+type Inventory struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	Variants []*VariantRequest `protobuf:"bytes,1,rep,name=variants,proto3" json:"variants,omitempty"`
+	Id        int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	VariantId int64                  `protobuf:"varint,4,opt,name=variant_id,json=variantId,proto3" json:"variant_id,omitempty"`
+	Stock     int32                  `protobuf:"varint,5,opt,name=stock,proto3" json:"stock,omitempty"`
 }
 
-func (x *VariantsRequest) Reset() {
-	*x = VariantsRequest{}
+func (x *Inventory) Reset() {
+	*x = Inventory{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_product_variant_proto_msgTypes[2]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -189,13 +193,13 @@ func (x *VariantsRequest) Reset() {
 	}
 }
 
-func (x *VariantsRequest) String() string {
+func (x *Inventory) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*VariantsRequest) ProtoMessage() {}
+func (*Inventory) ProtoMessage() {}
 
-func (x *VariantsRequest) ProtoReflect() protoreflect.Message {
+func (x *Inventory) ProtoReflect() protoreflect.Message {
 	mi := &file_product_variant_proto_msgTypes[2]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -207,14 +211,89 @@ func (x *VariantsRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use VariantsRequest.ProtoReflect.Descriptor instead.
-func (*VariantsRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use Inventory.ProtoReflect.Descriptor instead.
+func (*Inventory) Descriptor() ([]byte, []int) {
 	return file_product_variant_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *VariantsRequest) GetVariants() []*VariantRequest {
+func (x *Inventory) GetId() int64 {
 	if x != nil {
-		return x.Variants
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Inventory) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Inventory) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *Inventory) GetVariantId() int64 {
+	if x != nil {
+		return x.VariantId
+	}
+	return 0
+}
+
+func (x *Inventory) GetStock() int32 {
+	if x != nil {
+		return x.Stock
+	}
+	return 0
+}
+
+type InventoriesRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Inventories []*InventoryRequest `protobuf:"bytes,1,rep,name=inventories,proto3" json:"inventories,omitempty"`
+}
+
+func (x *InventoriesRequest) Reset() {
+	*x = InventoriesRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_product_variant_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *InventoriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InventoriesRequest) ProtoMessage() {}
+
+func (x *InventoriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_product_variant_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InventoriesRequest.ProtoReflect.Descriptor instead.
+func (*InventoriesRequest) Descriptor() ([]byte, []int) {
+	return file_product_variant_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *InventoriesRequest) GetInventories() []*InventoryRequest {
+	if x != nil {
+		return x.Inventories
 	}
 	return nil
 }
@@ -230,7 +309,7 @@ type VariantQuery struct {
 func (x *VariantQuery) Reset() {
 	*x = VariantQuery{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_product_variant_proto_msgTypes[3]
+		mi := &file_product_variant_proto_msgTypes[4]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -243,7 +322,7 @@ func (x *VariantQuery) String() string {
 func (*VariantQuery) ProtoMessage() {}
 
 func (x *VariantQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_product_variant_proto_msgTypes[3]
+	mi := &file_product_variant_proto_msgTypes[4]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -256,7 +335,7 @@ func (x *VariantQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VariantQuery.ProtoReflect.Descriptor instead.
 func (*VariantQuery) Descriptor() ([]byte, []int) {
-	return file_product_variant_proto_rawDescGZIP(), []int{3}
+	return file_product_variant_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *VariantQuery) GetProductId() int64 {
@@ -299,22 +378,35 @@ var file_product_variant_proto_rawDesc = []byte{
 	0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12, 0x2a, 0x0a, 0x05,
 	0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x14, 0x2e, 0x67, 0x6f,
 	0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x41, 0x6e,
-	0x79, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x22, 0x3c, 0x0a, 0x0e,
-	0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x0e,
-	0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x02, 0x69, 0x64, 0x12, 0x1a,
-	0x0a, 0x08, 0x71, 0x75, 0x61, 0x6e, 0x74, 0x69, 0x74, 0x79, 0x18, 0x02, 0x20, 0x01, 0x28, 0x03,
-	0x52, 0x08, 0x71, 0x75, 0x61, 0x6e, 0x74, 0x69, 0x74, 0x79, 0x22, 0x55, 0x0a, 0x0f, 0x56, 0x61,
-	0x72, 0x69, 0x61, 0x6e, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x42, 0x0a,
-	0x08, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b, 0x32,
-	0x26, 0x2e, 0x73, 0x74, 0x6f, 0x72, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66,
-	0x2e, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x2e, 0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x08, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74,
-	0x73, 0x22, 0x2d, 0x0a, 0x0c, 0x56, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x51, 0x75, 0x65, 0x72,
-	0x79, 0x12, 0x1d, 0x0a, 0x0a, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x5f, 0x69, 0x64, 0x18,
-	0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x09, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x49, 0x64,
-	0x42, 0x18, 0x5a, 0x16, 0x73, 0x74, 0x6f, 0x72, 0x65, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62,
-	0x75, 0x66, 0x2f, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x79, 0x52, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x22, 0x3e, 0x0a, 0x10,
+	0x49, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x02, 0x69, 0x64,
+	0x12, 0x1a, 0x0a, 0x08, 0x71, 0x75, 0x61, 0x6e, 0x74, 0x69, 0x74, 0x79, 0x18, 0x02, 0x20, 0x01,
+	0x28, 0x03, 0x52, 0x08, 0x71, 0x75, 0x61, 0x6e, 0x74, 0x69, 0x74, 0x79, 0x22, 0xc6, 0x01, 0x0a,
+	0x09, 0x49, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x79, 0x12, 0x0e, 0x0a, 0x02, 0x69, 0x64,
+	0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x02, 0x69, 0x64, 0x12, 0x39, 0x0a, 0x0a, 0x63, 0x72,
+	0x65, 0x61, 0x74, 0x65, 0x64, 0x5f, 0x61, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a,
+	0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66,
+	0x2e, 0x54, 0x69, 0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x09, 0x63, 0x72, 0x65, 0x61,
+	0x74, 0x65, 0x64, 0x41, 0x74, 0x12, 0x39, 0x0a, 0x0a, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x64,
+	0x5f, 0x61, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67,
+	0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65,
+	0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x09, 0x75, 0x70, 0x64, 0x61, 0x74, 0x65, 0x64, 0x41, 0x74,
+	0x12, 0x1d, 0x0a, 0x0a, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x5f, 0x69, 0x64, 0x18, 0x04,
+	0x20, 0x01, 0x28, 0x03, 0x52, 0x09, 0x76, 0x61, 0x72, 0x69, 0x61, 0x6e, 0x74, 0x49, 0x64, 0x12,
+	0x14, 0x0a, 0x05, 0x73, 0x74, 0x6f, 0x63, 0x6b, 0x18, 0x05, 0x20, 0x01, 0x28, 0x05, 0x52, 0x05,
+	0x73, 0x74, 0x6f, 0x63, 0x6b, 0x22, 0x60, 0x0a, 0x12, 0x49, 0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f,
+	0x72, 0x69, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x4a, 0x0a, 0x0b, 0x69,
+	0x6e, 0x76, 0x65, 0x6e, 0x74, 0x6f, 0x72, 0x69, 0x65, 0x73, 0x18, 0x01, 0x20, 0x03, 0x28, 0x0b,
+	0x32, 0x28, 0x2e, 0x73, 0x74, 0x6f, 0x72, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75,
+	0x66, 0x2e, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74, 0x2e, 0x49, 0x6e, 0x76, 0x65, 0x6e, 0x74,
+	0x6f, 0x72, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x52, 0x0b, 0x69, 0x6e, 0x76, 0x65,
+	0x6e, 0x74, 0x6f, 0x72, 0x69, 0x65, 0x73, 0x22, 0x2d, 0x0a, 0x0c, 0x56, 0x61, 0x72, 0x69, 0x61,
+	0x6e, 0x74, 0x51, 0x75, 0x65, 0x72, 0x79, 0x12, 0x1d, 0x0a, 0x0a, 0x70, 0x72, 0x6f, 0x64, 0x75,
+	0x63, 0x74, 0x5f, 0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x09, 0x70, 0x72, 0x6f,
+	0x64, 0x75, 0x63, 0x74, 0x49, 0x64, 0x42, 0x18, 0x5a, 0x16, 0x73, 0x74, 0x6f, 0x72, 0x65, 0x2f,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2f, 0x70, 0x72, 0x6f, 0x64, 0x75, 0x63, 0x74,
+	0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -329,27 +421,30 @@ func file_product_variant_proto_rawDescGZIP() []byte {
 	return file_product_variant_proto_rawDescData
 }
 
-var file_product_variant_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_product_variant_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_product_variant_proto_goTypes = []interface{}{
-	(*Variant)(nil),               // 0: store.protobuf.product.Variant
-	(*VariantRequest)(nil),        // 1: store.protobuf.product.VariantRequest
-	(*VariantsRequest)(nil),       // 2: store.protobuf.product.VariantsRequest
-	(*VariantQuery)(nil),          // 3: store.protobuf.product.VariantQuery
-	nil,                           // 4: store.protobuf.product.Variant.AttributesEntry
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
-	(*anypb.Any)(nil),             // 6: google.protobuf.Any
+	(*Variant)(nil),               // 0: store.protobuf.product.Inventories
+	(*InventoryRequest)(nil),      // 1: store.protobuf.product.InventoryRequest
+	(*Inventory)(nil),             // 2: store.protobuf.product.Inventory
+	(*InventoriesRequest)(nil),    // 3: store.protobuf.product.InventoriesRequest
+	(*VariantQuery)(nil),          // 4: store.protobuf.product.VariantQuery
+	nil,                           // 5: store.protobuf.product.Inventories.AttributesEntry
+	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
+	(*anypb.Any)(nil),             // 7: google.protobuf.Any
 }
 var file_product_variant_proto_depIdxs = []int32{
-	5, // 0: store.protobuf.product.Variant.created_at:type_name -> google.protobuf.Timestamp
-	5, // 1: store.protobuf.product.Variant.updated_at:type_name -> google.protobuf.Timestamp
-	4, // 2: store.protobuf.product.Variant.attributes:type_name -> store.protobuf.product.Variant.AttributesEntry
-	1, // 3: store.protobuf.product.VariantsRequest.variants:type_name -> store.protobuf.product.VariantRequest
-	6, // 4: store.protobuf.product.Variant.AttributesEntry.value:type_name -> google.protobuf.Any
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	6, // 0: store.protobuf.product.Inventories.created_at:type_name -> google.protobuf.Timestamp
+	6, // 1: store.protobuf.product.Inventories.updated_at:type_name -> google.protobuf.Timestamp
+	5, // 2: store.protobuf.product.Inventories.attributes:type_name -> store.protobuf.product.Inventories.AttributesEntry
+	6, // 3: store.protobuf.product.Inventory.created_at:type_name -> google.protobuf.Timestamp
+	6, // 4: store.protobuf.product.Inventory.updated_at:type_name -> google.protobuf.Timestamp
+	1, // 5: store.protobuf.product.InventoriesRequest.inventories:type_name -> store.protobuf.product.InventoryRequest
+	7, // 6: store.protobuf.product.Inventories.AttributesEntry.value:type_name -> google.protobuf.Any
+	7, // [7:7] is the sub-list for method output_type
+	7, // [7:7] is the sub-list for method input_type
+	7, // [7:7] is the sub-list for extension type_name
+	7, // [7:7] is the sub-list for extension extendee
+	0, // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_product_variant_proto_init() }
@@ -371,7 +466,7 @@ func file_product_variant_proto_init() {
 			}
 		}
 		file_product_variant_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*VariantRequest); i {
+			switch v := v.(*InventoryRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -383,7 +478,7 @@ func file_product_variant_proto_init() {
 			}
 		}
 		file_product_variant_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*VariantsRequest); i {
+			switch v := v.(*Inventory); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -395,6 +490,18 @@ func file_product_variant_proto_init() {
 			}
 		}
 		file_product_variant_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*InventoriesRequest); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_product_variant_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*VariantQuery); i {
 			case 0:
 				return &v.state
@@ -413,7 +520,7 @@ func file_product_variant_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_product_variant_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

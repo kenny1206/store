@@ -2,12 +2,12 @@ package cqe
 
 import "store/library/app/application/cqe"
 
-type Variant struct {
-	ID       int64 `json:"id"`
-	Quantity int32 `json:"quantity"`
+type Inventory struct {
+	VariantID int64 `json:"variant_id"`
+	Quantity  int32 `json:"quantity"`
 }
 
 type CreateOrderCommand struct {
-	Variants []*Variant `json:"variants"`
+	Inventories []*Inventory `json:"inventories"`
 	cqe.XIDField
 }

@@ -5,7 +5,6 @@ package web
 import (
 	"github.com/google/wire"
 	"store/internal/product/application/service"
-	"store/internal/product/domain/repository"
 	"store/internal/product/infrastructure/dao"
 	repository2 "store/internal/product/infrastructure/repository"
 	"store/internal/product/web/endpoint"
@@ -20,7 +19,7 @@ func NewServer(c config.App, sc sql.Config, l *log.Logger) (*server, error) {
 		sql.NewDB,
 		dao.New,
 		repository2.New,
-		wire.Bind(new(repository.Repository), new(*repository2.Repository)),
+		//wire.Bind(new(repository.Repository), new(*repository2.Repository)),
 		newServiceOpts,
 		service.New,
 		wire.Bind(new(endpoint.Service), new(*service.Service)),

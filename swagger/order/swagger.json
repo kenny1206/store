@@ -241,10 +241,10 @@
           "type": "string",
           "format": "int64"
         },
-        "variants": {
+        "inventories": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/productVariantRequest"
+            "$ref": "#/definitions/productInventoryRequest"
           }
         },
         "address_id": {
@@ -267,10 +267,10 @@
           "type": "string",
           "format": "int64"
         },
-        "variants": {
+        "inventories": {
           "type": "array",
           "items": {
-            "$ref": "#/definitions/productVariantRequest"
+            "$ref": "#/definitions/productInventoryRequest"
           }
         },
         "address_id": {
@@ -286,7 +286,7 @@
         }
       }
     },
-    "productVariantRequest": {
+    "productInventoryRequest": {
       "type": "object",
       "properties": {
         "id": {

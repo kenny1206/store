@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"store/internal/order/application/cqe"
 	"store/internal/order/domain/entity"
+	primitive2 "store/internal/order/domain/primitive"
 	"store/internal/order/domain/repository"
 	"store/internal/order/domain/service"
 	"store/library/app/application/dto"
@@ -56,17 +57,17 @@ func (s *Service) TXCreateOrder(ctx context.Context, cmd *cqe.CreateOrderCommand
 		// add xid to log fields for tracing
 		fields = append(fields, zap.String("xid", cmd.XID))
 	}
-	fields = append(fields, zap.Any("variants", cmd.Variants))
+	fields = append(fields, zap.Any("variants", cmd.Inventories))
 	s.l.Debug("created order", fields...)
 
 	// todo, do rpc with outCtx
 	_ = outCtx
-	var pvs []*product.VariantRequest
+	var pvs []*product.InventoryRequest
 
-	if err := dto.JsonConverter(cmd.Variants, &pvs); err != nil {
+	if err := dto.JsonConverter(cmd.Inventories, &pvs); err != nil {
 		return nil, err
 	}
-	resp, err := s.ps.AllocateInventory(outCtx, &product.VariantsRequest{Variants: pvs})
+	resp, err := s.ps.AllocateInventory(outCtx, &product.InventoriesRequest{Inventories: pvs})
 	if err != nil {
 		return nil, err
 	}
@@ -74,8 +75,8 @@ func (s *Service) TXCreateOrder(ctx context.Context, cmd *cqe.CreateOrderCommand
 		return nil, primitive.NewOutgoingError(resp.Code, resp.Msg)
 	}
 	o := &entity.Order{}
-	var ovs []*entity.Variant
-	if err = dto.JsonConverter(cmd.Variants, ovs); err != nil {
+	var ovs []*primitive2.Inventory
+	if err = dto.JsonConverter(cmd.Inventories, ovs); err != nil {
 		return nil, err
 	}
 	o, err = s.ds.SaveOrder(ctx, o, ovs)
