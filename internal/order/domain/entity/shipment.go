@@ -1,4 +1,4 @@
-package primitive
+package entity
 
 type Shipment struct {
 	OrderItemID    uint   `json:"order_item_id"`

@@ -1,4 +1,4 @@
-package primitive
+package entity
 
 type Payment struct {
 	OrderItemID uint  `json:"order_item_id"`
