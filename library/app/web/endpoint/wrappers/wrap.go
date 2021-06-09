@@ -19,7 +19,7 @@ func (w *Wrappers) Wrap(es []string, ms ...endpoint.Middleware) {
 	for _, ep := range es {
 		wi, ok := w.items[ep]
 		if ok {
-			wi(w.endpoints, c)
+			wi(c)
 		}
 	}
 }
