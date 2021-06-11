@@ -13,8 +13,9 @@ services:
       - 5041:5040
       - 5051:5050
       - 5061:5060
-    deploy:
-      replicas: 1
+    depends_on:
+      - mysql
+      - seata
   order:
     image: store:$VERSION
     command: order --config order.toml
@@ -22,8 +23,9 @@ services:
       - 5040:5040
       - 5050:5050
       - 5060:5060
-    deploy:
-      replicas: 1
+    depends_on:
+      - mysql
+      - seata
   swagger:
     build:
       context: ../swagger

@@ -1,5 +1,5 @@
 before_script:
-  - export COMMIT_HASH=$(git rev-parse --short HEAD)
+  - export COMMIT_HASH=$(git rev-parse --short=8 HEAD)
   - export COMMIT_TAG=$(git describe --tags --always)
   - . ./deployment/env.sh
   - go mod vendor

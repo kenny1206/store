@@ -6,7 +6,7 @@ cd "$(dirname "$0")" || exit
 . ./env.sh
 
 export DEPLOY_ENV=${1:-dev}
-export VERSION=${2:-latest}
+export VERSION=${2:-$COMMIT_HASH}
 
 echo "version: ${VERSION} \n env: $DEPLOY_ENV \n"
 
