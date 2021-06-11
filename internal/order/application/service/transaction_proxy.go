@@ -15,9 +15,10 @@ type ProxyService struct {
 	TXCreateOrder func(ctx context.Context, cmd *cqe.CreateOrderCommand) (*entity.Order, error)
 }
 
-func NewProxy(s *Service) *ProxyService {
+func NewProxy(s *Service, enableTX bool) *ProxyService {
 	proxy := &ProxyService{}
 	proxy.Service = s
+	proxy.EnableTX = enableTX
 	tm.Implement(proxy)
 	return proxy
 }

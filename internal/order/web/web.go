@@ -21,7 +21,7 @@ type server struct {
 }
 
 func New(c *config2.Config, l *log.Logger) (*server, error) {
-	return NewServer(c.App, c.DB, l, c.ProductService)
+	return NewServer(c.App, c.DB, l, c.ProductService, c.DB.EnableTX)
 }
 
 func (s *server) Run() error {

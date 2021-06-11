@@ -14,7 +14,7 @@ import (
 	"store/library/log"
 )
 
-func NewServer(c config.App, sc sql.Config, l *log.Logger, svr config.Server) (*server, error) {
+func NewServer(c config.App, sc sql.Config, l *log.Logger, svr config.Server, enableTX bool) (*server, error) {
 	panic(wire.Build(
 		sql.NewDB,
 		dao.New,
