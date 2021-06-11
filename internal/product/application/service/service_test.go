@@ -15,7 +15,8 @@ import (
 
 var l *log.Logger
 var ds *service.Service
-func TestMain(m *testing.M)  {
+
+func TestMain(m *testing.M) {
 	l, _ = log.New(true)
 	ds, _ = service.New()
 	os.Exit(m.Run())
@@ -55,10 +56,12 @@ func TestService_AllocateInventory(t *testing.T) {
 			args: args{
 				ctx: context.Background(),
 				cmd: &cqe.AllocateInventoryCommand{
-					Inventories: []*cqe.Inventory{&cqe.Inventory{
-						VariantID: 1,
-						Quantity:  2,
-					}},
+					Inventories: []*cqe.Inventory{
+						{
+							VariantID: 1,
+							Quantity:  2,
+						},
+					},
 				},
 			},
 			wantErr: false,
@@ -73,10 +76,12 @@ func TestService_AllocateInventory(t *testing.T) {
 			args: args{
 				ctx: context.Background(),
 				cmd: &cqe.AllocateInventoryCommand{
-					Inventories: []*cqe.Inventory{&cqe.Inventory{
-						VariantID: 1,
-						Quantity:  10,
-					}},
+					Inventories: []*cqe.Inventory{
+						{
+							VariantID: 1,
+							Quantity:  10,
+						},
+					},
 				},
 			},
 			wantErr: true,
