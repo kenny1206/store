@@ -10,7 +10,7 @@ var MessageOK = "OK"
 
 type Pagination struct {
 	Data  interface{} `json:"data"`
-	Total int32       `json:"total"`
+	Total int         `json:"total"`
 }
 
 func (r *Pagination) Verify() error {
