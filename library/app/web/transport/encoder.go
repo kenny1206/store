@@ -124,7 +124,7 @@ func resultEncode(err error, data proto.Message) *base.Response {
 	}
 }
 
-func paginationEncode(err error, total int32, data []proto.Message) *base.PaginationResponse {
+func paginationEncode(err error, total int, data []proto.Message) *base.PaginationResponse {
 	if err != nil {
 		return errorPaginationResponse(err)
 	}
@@ -143,7 +143,7 @@ func paginationEncode(err error, total int32, data []proto.Message) *base.Pagina
 	return &base.PaginationResponse{
 		Code:  r.Code,
 		Msg:   r.Msg,
-		Total: total,
+		Total: int32(total),
 		Data:  as,
 	}
 }

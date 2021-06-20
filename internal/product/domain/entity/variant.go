@@ -7,8 +7,9 @@ import (
 )
 
 type Variant struct {
-	ID    uint  `json:"id"`
-	Stock int32 `json:"stock"`
+	ID        uint  `json:"id"`
+	ProductID uint  `json:"product_id"`
+	Stock     int32 `json:"stock"`
 }
 
 func (v *Variant) Allocate(stock int32) error {

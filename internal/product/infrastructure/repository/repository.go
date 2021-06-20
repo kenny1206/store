@@ -4,6 +4,8 @@ import (
 	"context"
 	"store/internal/product/domain/entity"
 	"store/internal/product/infrastructure/dao"
+	"store/internal/product/infrastructure/model"
+	"store/library/app/infrastructure/data_mapper"
 
 	"store/internal/product/domain/repository"
 )
@@ -13,7 +15,25 @@ type Repository struct {
 }
 
 func (r Repository) FindVariants(ctx context.Context, variants []*entity.Variant) ([]*entity.Variant, error) {
-	panic("implement me")
+	var result []*entity.Variant
+	for _, v := range variants {
+		mv := &model.Variant{}
+		if err := data_mapper.AutoMap(v, mv); err != nil {
+			return nil, err
+		}
+		mvs, err := r.d.GetVariants(ctx, mv)
+		if err != nil {
+			return nil, err
+		}
+		for _, val := range mvs {
+			ev := &entity.Variant{}
+			if err = data_mapper.AutoMap(val, ev); err != nil {
+				return nil, err
+			}
+			result = append(result, ev)
+		}
+	}
+	return result, nil
 }
 
 func (r Repository) SaveVariants(ctx context.Context, variants []*entity.Variant) error {

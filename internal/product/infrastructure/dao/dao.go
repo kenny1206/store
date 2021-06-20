@@ -14,3 +14,4 @@ func New(db *sql.DB) (*Dao, error) {
 	}
 	return d, nil
 }
+

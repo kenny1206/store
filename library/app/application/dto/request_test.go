@@ -5,7 +5,7 @@ import "testing"
 func TestPagination_Verify(t *testing.T) {
 	type fields struct {
 		Data  interface{}
-		Total int32
+		Total int
 	}
 	tests := []struct {
 		name    string
