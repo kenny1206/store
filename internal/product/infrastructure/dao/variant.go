@@ -14,3 +14,7 @@ func (d *Dao) GetVariants(ctx context.Context, v *model.Variant) ([]*model.Varia
 		},
 	}, nil
 }
+
+func (d *Dao) SaveVariants(ctx context.Context, vs *model.Variant) error {
+	return nil
+}
