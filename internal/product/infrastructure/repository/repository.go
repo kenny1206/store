@@ -37,7 +37,16 @@ func (r Repository) FindVariants(ctx context.Context, variants []*entity.Variant
 }
 
 func (r Repository) SaveVariants(ctx context.Context, variants []*entity.Variant) error {
-	panic("implement me")
+	for _, v := range variants {
+		mv := &model.Variant{}
+		if err := data_mapper.AutoMap(v, mv); err != nil {
+			return err
+		}
+		if err := r.d.SaveVariant(ctx, mv); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func New(d *dao.Dao) (repository.Repository, error) {
